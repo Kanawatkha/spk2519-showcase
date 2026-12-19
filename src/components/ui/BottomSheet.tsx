@@ -15,6 +15,7 @@ type BottomSheetProps = {
 };
 
 const EXIT_MS = 280;
+const MAX_RUBBER_BAND_PX = 20;
 
 export function BottomSheet({
   isOpen,
@@ -33,16 +34,13 @@ export function BottomSheet({
 
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const [expanded, setExpanded] = useState(false);
 
   const { mounted, visible } = useAnimatedPresence(isOpen, EXIT_MS);
   useFocusTrap(sheetRef, isOpen, onClose);
   useOverlayBackHandler(isOpen, onClose, overlayId);
 
-  // Reset expansion & drag offset whenever the sheet fully unmounts
   useEffect(() => {
     if (!mounted) {
-      setExpanded(false);
       setDragY(0);
       setIsDragging(false);
     }
@@ -72,8 +70,8 @@ export function BottomSheet({
     if (delta >= 0) {
       setDragY(delta);
     } else {
-      // Gentle rubber-band stretch upward so user feels tactile snap-up feedback
-      const resisted = -Math.min(44, Math.pow(Math.abs(delta), 0.75) * 2.2);
+      // Heavy rubber-band resistance upward: caps at 20px so it never floats away, then snaps back
+      const resisted = -Math.min(MAX_RUBBER_BAND_PX, Math.sqrt(Math.abs(delta)) * 1.6);
       setDragY(resisted);
     }
   };
@@ -87,25 +85,14 @@ export function BottomSheet({
     dragRef.current.active = false;
     setIsDragging(false);
 
-    // Downward dismiss or collapse from expanded
+    // Downward dismiss via distance or flick velocity
     if (delta > 72 || (delta > 28 && velocity > 0.45)) {
-      if (expanded && delta < 160 && velocity < 0.85) {
-        setExpanded(false);
-        setDragY(0);
-      } else {
-        setDragY(0);
-        onClose();
-      }
-      return;
-    }
-
-    // Upward snap to expanded tall mode
-    if (delta < -36 || (delta < -16 && velocity < -0.35)) {
-      setExpanded(true);
       setDragY(0);
+      onClose();
       return;
     }
 
+    // Any upward over-drag or short downward pull springs smoothly back to resting position
     setDragY(0);
   };
 
@@ -206,17 +193,16 @@ export function BottomSheet({
       />
       <div
         ref={sheetRef}
-        data-sheet-expanded={expanded ? 'true' : 'false'}
+        data-sheet-panel="true"
         style={{
           transform: sheetTransform,
           transition: isDragging
             ? 'none'
-            : 'transform 280ms cubic-bezier(0.32, 0.72, 0, 1), max-height 280ms cubic-bezier(0.32, 0.72, 0, 1), min-height 280ms cubic-bezier(0.32, 0.72, 0, 1)',
+            : visible
+              ? 'transform 320ms var(--ease-spring)'
+              : 'transform 280ms cubic-bezier(0.32, 0.72, 0, 1)',
         }}
-        className={cn(
-          'relative z-10 w-full max-w-lg rounded-t-[16px] bg-canvas border-t border-x border-hairline-strong flex flex-col pb-[env(safe-area-inset-bottom)] will-change-transform',
-          expanded ? 'min-h-[82dvh] max-h-[92dvh]' : 'max-h-[76dvh]',
-        )}
+        className="relative z-10 w-full max-w-lg rounded-t-[16px] bg-canvas border-t border-x border-hairline-strong max-h-[82dvh] flex flex-col pb-[env(safe-area-inset-bottom)] will-change-transform after:content-[''] after:absolute after:inset-x-[-1px] after:top-full after:h-12 after:bg-canvas after:border-x after:border-hairline-strong after:pointer-events-none"
       >
         <div
           data-sheet-handle="true"

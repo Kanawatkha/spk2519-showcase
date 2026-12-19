@@ -82,7 +82,7 @@ describe('SPK2519 Showcase v3.2 UI, Native Gestures, Back-Button Stack & Accessi
       '/repos/knp/admin-gas.html',
     );
 
-    // Open BottomSheet and drag handle UP to expand, then DOWN to close
+    // Open BottomSheet: drag UP gives subtle rubber-band (< 20px) and springs back to 0 on release; drag DOWN closes
     const moreButtons = screen.getAllByRole('button', { name: 'เมนูเพิ่มเติมและข้อมูลโปรเจกต์' });
     await user.click(moreButtons[0]!);
     const sheet = screen.getByRole('dialog', { name: 'knp' });
@@ -90,13 +90,18 @@ describe('SPK2519 Showcase v3.2 UI, Native Gestures, Back-Button Stack & Accessi
     expect(within(sheet).getByText(/DEMO MODE/)).toBeInTheDocument();
 
     const handle = sheet.querySelector('[data-sheet-handle="true"]') as HTMLElement;
-    const panel = sheet.querySelector('[data-sheet-expanded]') as HTMLElement;
-    expect(panel.getAttribute('data-sheet-expanded')).toBe('false');
+    const panel = sheet.querySelector('[data-sheet-panel="true"]') as HTMLElement;
 
     fireEvent(handle, new MouseEvent('pointerdown', { bubbles: true, clientY: 400 }));
-    fireEvent(handle, new MouseEvent('pointermove', { bubbles: true, clientY: 320 }));
-    fireEvent(handle, new MouseEvent('pointerup', { bubbles: true, clientY: 320 }));
-    expect(panel.getAttribute('data-sheet-expanded')).toBe('true');
+    fireEvent(handle, new MouseEvent('pointermove', { bubbles: true, clientY: 250 }));
+    await waitFor(() => {
+      expect(panel.style.transform).toContain('translateY(-');
+    });
+    fireEvent(handle, new MouseEvent('pointerup', { bubbles: true, clientY: 250 }));
+    await waitFor(() => {
+      expect(panel.style.transform).toBe('translateY(0)');
+    });
+    expect(screen.getByRole('dialog', { name: 'knp' })).toBeInTheDocument();
 
     fireEvent(handle, new MouseEvent('pointerdown', { bubbles: true, clientY: 200 }));
     fireEvent(handle, new MouseEvent('pointermove', { bubbles: true, clientY: 460 }));
