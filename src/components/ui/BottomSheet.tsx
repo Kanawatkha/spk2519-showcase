@@ -34,6 +34,7 @@ export function BottomSheet({
 
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isSnapBack, setIsSnapBack] = useState(false);
 
   const { mounted, visible } = useAnimatedPresence(isOpen, EXIT_MS);
   useFocusTrap(sheetRef, isOpen, onClose);
@@ -43,6 +44,7 @@ export function BottomSheet({
     if (!mounted) {
       setDragY(0);
       setIsDragging(false);
+      setIsSnapBack(false);
     }
   }, [mounted]);
 
@@ -61,6 +63,7 @@ export function BottomSheet({
 
   const beginDrag = (clientY: number) => {
     dragRef.current = { startY: clientY, startTime: performance.now(), active: true };
+    setIsSnapBack(false);
     setIsDragging(true);
   };
 
@@ -87,12 +90,16 @@ export function BottomSheet({
 
     // Downward dismiss via distance or flick velocity
     if (delta > 72 || (delta > 28 && velocity > 0.45)) {
+      setIsSnapBack(false);
       setDragY(0);
       onClose();
       return;
     }
 
     // Any upward over-drag or short downward pull springs smoothly back to resting position
+    if (Math.abs(delta) > 2) {
+      setIsSnapBack(true);
+    }
     setDragY(0);
   };
 
@@ -194,11 +201,14 @@ export function BottomSheet({
       <div
         ref={sheetRef}
         data-sheet-panel="true"
+        onTransitionEnd={() => {
+          if (isSnapBack) setIsSnapBack(false);
+        }}
         style={{
           transform: sheetTransform,
           transition: isDragging
             ? 'none'
-            : visible
+            : isSnapBack && visible
               ? 'transform 320ms var(--ease-spring)'
               : 'transform 280ms cubic-bezier(0.32, 0.72, 0, 1)',
         }}
