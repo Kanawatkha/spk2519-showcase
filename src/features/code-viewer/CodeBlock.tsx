@@ -61,13 +61,15 @@ export function CodeBlock({ file, sizeBytes, lineCount, content, onCopied }: Cod
 
   return (
     <div className="flex flex-col flex-1 min-w-0 min-h-0 bg-canvas">
-      <div className="px-3 sm:px-4 py-2 border-b border-hairline bg-surface-card flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
-          <span className="font-mono text-[12px] sm:text-[13px] font-medium text-ink truncate max-w-[200px] sm:max-w-none">
+      <div className="px-3 sm:px-4 py-1.5 sm:py-2 border-b border-hairline bg-surface-card flex items-center justify-between gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <span className="hidden sm:inline font-mono text-[13px] font-medium text-ink truncate">
             {file}
           </span>
-          <Badge variant="oat">{UI_TEXT.readOnlyNotice}</Badge>
-          <span className="mono-xs text-ink-subtle tabular">
+          <span className="hidden sm:inline-flex">
+            <Badge variant="oat">{UI_TEXT.readOnlyNotice}</Badge>
+          </span>
+          <span className="mono-xs text-ink-subtle tabular truncate">
             {lineCount} LINES · {formatBytes(sizeBytes)}
           </span>
         </div>
@@ -122,7 +124,10 @@ export function CodeBlock({ file, sizeBytes, lineCount, content, onCopied }: Cod
                 >
                   <td
                     aria-hidden="true"
-                    className="w-9 px-2 sm:w-12 sm:px-3 select-none py-0 text-right text-ink-subtle border-r border-hairline tabular align-top"
+                    className={cn(
+                      'sticky left-0 z-10 w-9 px-2 sm:w-12 sm:px-3 select-none py-0 text-right text-ink-subtle border-r border-hairline tabular align-top',
+                      isDemo ? 'bg-surface-card' : 'bg-canvas',
+                    )}
                   >
                     {idx + 1}
                   </td>

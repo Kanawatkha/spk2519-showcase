@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { getCatalog, getRepoById } from '@/catalog/loaders';
 import { EmptyState } from '@/components/layout/EmptyState';
@@ -7,8 +7,11 @@ import { UI_TEXT } from '@/config/site';
 import { CodeViewer } from '@/features/code-viewer/CodeViewer';
 import { ProjectInfoBar } from '@/features/info/ProjectInfoBar';
 import { EmptyRepoState } from '@/features/preview/EmptyRepoState';
+import { MobileBottomDock } from '@/features/preview/MobileBottomDock';
 import { PreviewFrame } from '@/features/preview/PreviewFrame';
 import { PreviewToolbar, type WorkspaceViewMode } from '@/features/preview/PreviewToolbar';
+import { RepoActionSheet } from '@/features/preview/RepoActionSheet';
+import { SubpagePillStrip } from '@/features/preview/SubpagePillStrip';
 import type { ViewportPreset } from '@/features/preview/ViewportToggle';
 import { useFullscreen } from '@/hooks/useFullscreen';
 
@@ -35,8 +38,13 @@ export function RepoWorkspacePage({
 
   const [viewport, setViewport] = useState<ViewportPreset>('desktop');
   const [showInfo, setShowInfo] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [reloadSpinning, setReloadSpinning] = useState(false);
+
+  useEffect(() => {
+    setSheetOpen(false);
+  }, [id]);
 
   if (!repo) {
     return (
@@ -54,6 +62,7 @@ export function RepoWorkspacePage({
     );
   }
 
+  const repoIndex = Math.max(1, catalog.repos.findIndex((r) => r.id === repo.id) + 1);
   const rawView = searchParams.get('view');
   const viewMode: WorkspaceViewMode = !repo.isEmpty && rawView === 'code' ? 'code' : 'preview';
 
@@ -89,6 +98,8 @@ export function RepoWorkspacePage({
     <div ref={stageRef} className="flex-1 min-h-0 flex flex-col bg-canvas">
       <PreviewToolbar
         repo={repo}
+        repoIndex={repoIndex}
+        totalRepos={catalog.totalRepos}
         viewMode={viewMode}
         onViewModeChange={(nextView) => updateParams({ view: nextView })}
         viewport={viewport}
@@ -97,6 +108,7 @@ export function RepoWorkspacePage({
         onEntryChange={(nextEntry) => updateParams({ entry: nextEntry })}
         showInfo={showInfo}
         onToggleInfo={() => setShowInfo((prev) => !prev)}
+        onOpenSheet={() => setSheetOpen(true)}
         reloadSpinning={reloadSpinning}
         onReload={handleReload}
         isFullscreen={isFullscreen}
@@ -107,7 +119,17 @@ export function RepoWorkspacePage({
         onNextRepo={() => stepRepo(1, repo.id)}
       />
 
-      <ProjectInfoBar repo={repo} category={category} isOpen={showInfo} />
+      {!repo.isEmpty && viewMode === 'preview' && activeEntry && (
+        <SubpagePillStrip
+          entries={repo.entries}
+          activePath={activeEntry.path}
+          onChange={(nextEntry) => updateParams({ entry: nextEntry })}
+        />
+      )}
+
+      <div className="hidden md:block shrink-0">
+        <ProjectInfoBar repo={repo} category={category} isOpen={showInfo} />
+      </div>
 
       {repo.isEmpty ? (
         <EmptyRepoState repo={repo} />
@@ -125,6 +147,26 @@ export function RepoWorkspacePage({
           <PreviewFrame repo={repo} entry={activeEntry} viewport={viewport} reloadKey={reloadKey} />
         </div>
       ) : null}
+
+      <MobileBottomDock
+        isEmpty={repo.isEmpty}
+        viewMode={viewMode}
+        onViewModeChange={(nextView) => updateParams({ view: nextView })}
+        onPrevRepo={() => stepRepo(-1, repo.id)}
+        onNextRepo={() => stepRepo(1, repo.id)}
+      />
+
+      <RepoActionSheet
+        isOpen={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        repo={repo}
+        category={category}
+        viewMode={viewMode}
+        activeEntry={activeEntry}
+        onReload={handleReload}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={toggleFullscreen}
+      />
     </div>
   );
 }

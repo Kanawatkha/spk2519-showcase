@@ -2,18 +2,18 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-141413?style=for-the-badge&logo=githubpages&logoColor=faf9f5)](https://kanawatkha.github.io/spk2519-showcase/)
 [![Deploy GitHub Pages](https://github.com/Kanawatkha/spk2519-showcase/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Kanawatkha/spk2519-showcase/actions/workflows/deploy-pages.yml)
-![Version](https://img.shields.io/badge/version-3.0.0-e8e6dc?labelColor=141413)
+![Version](https://img.shields.io/badge/version-3.1.0-e8e6dc?labelColor=141413)
 
 > **Open Live Showcase:** **[https://kanawatkha.github.io/spk2519-showcase/](https://kanawatkha.github.io/spk2519-showcase/)**  
 > Interactive Light-Mode editorial web archive for all **12 public repositories** from [`github.com/spk2519-debug`](https://github.com/spk2519-debug) — Sompoy Pittayakhom School (โรงเรียนส้มป่อยพิทยาคม, อำเภอราษีไศล จังหวัดศรีสะเกษ), authored by Teacher Nattaphol Buaphan (ครูณัฐพล บัวพันธ์).
 
 ---
 
-## Highlights (v3.0.0)
+## Highlights (v3.1.0)
 
 - **100% Static-First & GitHub Pages Ready:** Zero backend server — runs via Vite (`base: './'`) + `HashRouter` + automated GitHub Actions Pages CI/CD.
 - **Editorial Light-Mode Design (`DESIGN-anthropic.md`):** Warm ivory `#faf9f5` canvas, oat `#f5f4ed` / `#e8e6dc` surfaces, ink `#141413` typography and dark closing footer, `1px` hairlines, zero drop shadows, **Interactive 12-Project Archive Matrix** in the Hero, and monochrome syntax highlighting with **`[SHOWCASE DEMO]` jump controls** in the Code Viewer.
-- **Purposeful Pure-CSS Motion & Multi-Device Responsive UX:** Zero animation libraries — left-sliding Mobile Drawer, `1px` Overview reading scroll progress hairline, scroll-reveal sections, `Ctrl+K` Command Palette, sequential Prev/Next (`[` / `]`) navigation, sliding segmented controls, accordion info bar, editorial toasts, and verified responsiveness across **Desktop (`1440×900`)**, **Tablet (`768×1024`)**, and **Mobile (`390×844`)**.
+- **Native-Feel Mobile & Tablet Ergonomics:** Single-row `48px` mobile Top App Bar, thumb-zone Bottom Action Dock (`<` / `Preview | Code` / `>`), swipe-down Editorial Bottom Action Sheet, 1-tap sub-page pill strip, swipe-left Drawer with `44px` touch targets, sticky code line numbers, and balanced single-row Tablet headers (`768×1024`).
 - **Safe Interactive Demos:** Every runnable repository works directly in the browser with zero `window.prompt()`, zero real webcam popups (Simulated Face Scanner canvas), and zero live Google Apps Script submissions — every patch is documented with English `// [SHOWCASE DEMO]` comments.
 
 ---

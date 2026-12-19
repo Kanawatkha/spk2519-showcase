@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 type MobileDrawerProps = {
@@ -9,9 +9,39 @@ type MobileDrawerProps = {
 
 export function MobileDrawer({ isOpen, onClose, children }: MobileDrawerProps) {
   const drawerRef = useRef<HTMLDivElement>(null);
+  const startXRef = useRef<number | null>(null);
+  const [dragX, setDragX] = useState(0);
+
   useFocusTrap(drawerRef, isOpen, onClose);
 
   if (!isOpen) return null;
+
+  const handleTouchStart = (event: React.TouchEvent) => {
+    const touch = event.touches[0];
+    if (!touch) return;
+    startXRef.current = touch.clientX;
+  };
+
+  const handleTouchMove = (event: React.TouchEvent) => {
+    const startX = startXRef.current;
+    const touch = event.touches[0];
+    if (startX === null || !touch) return;
+    const delta = touch.clientX - startX;
+    if (delta < 0) {
+      setDragX(delta);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (dragX < -56) {
+      setDragX(0);
+      startXRef.current = null;
+      onClose();
+      return;
+    }
+    setDragX(0);
+    startXRef.current = null;
+  };
 
   return (
     <div
@@ -27,7 +57,11 @@ export function MobileDrawer({ isOpen, onClose, children }: MobileDrawerProps) {
       />
       <aside
         ref={drawerRef}
-        className="relative z-10 w-[280px] max-w-[85vw] h-full bg-surface-card border-r border-hairline anim-drawer-left"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        style={dragX < 0 ? { transform: `translateX(${dragX}px)`, transition: 'none' } : undefined}
+        className="relative z-10 w-[290px] max-w-[85vw] h-full bg-surface-card border-r border-hairline anim-drawer-left"
       >
         {children}
       </aside>

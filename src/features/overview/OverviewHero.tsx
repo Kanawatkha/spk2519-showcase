@@ -9,8 +9,8 @@ type OverviewHeroProps = {
 export function OverviewHero({ catalog }: OverviewHeroProps) {
   return (
     <header className="pb-10 sm:pb-12 border-b border-hairline">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-        <div className="lg:col-span-8">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 lg:gap-10 items-end">
+        <div className="md:col-span-7 lg:col-span-8">
           <div
             className="mono-xs text-ink-subtle mb-4 sm:mb-5 anim-stagger"
             style={{ '--stagger': 0 } as CSSProperties}
@@ -40,7 +40,7 @@ export function OverviewHero({ catalog }: OverviewHeroProps) {
         </div>
 
         <div
-          className="lg:col-span-4 flex lg:justify-end anim-stagger"
+          className="md:col-span-5 lg:col-span-4 flex md:justify-end anim-stagger"
           style={{ '--stagger': 3 } as CSSProperties}
         >
           <EditorialIllustration repos={catalog.repos} />

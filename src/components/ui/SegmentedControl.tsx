@@ -14,6 +14,7 @@ type SegmentedControlProps<T extends string> = {
   value: T;
   onChange: (next: T) => void;
   hideLabelsBelowXl?: boolean;
+  className?: string;
 };
 
 export function SegmentedControl<T extends string>({
@@ -22,6 +23,7 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   hideLabelsBelowXl = false,
+  className,
 }: SegmentedControlProps<T>) {
   const activeIndex = Math.max(
     0,
@@ -32,7 +34,10 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="relative inline-grid p-[2px] h-9 lg:h-7 rounded-[8px] bg-surface-card border border-hairline"
+      className={cn(
+        'relative inline-grid p-[2px] h-9 lg:h-7 rounded-[8px] bg-surface-card border border-hairline',
+        className,
+      )}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
     >
       <span

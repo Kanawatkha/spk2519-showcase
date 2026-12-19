@@ -130,6 +130,15 @@
   }
 }
 
+@keyframes sheet-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 .anim-stagger {
   animation: editorial-fade-up 380ms var(--ease-expo-out) both;
   animation-delay: calc(var(--stagger, 0) * 45ms);
@@ -173,6 +182,10 @@
 
 .anim-view-fade {
   animation: view-fade 160ms var(--ease-expo-out) both;
+}
+
+.anim-sheet-up {
+  animation: sheet-slide-up 280ms var(--ease-expo-out) both;
 }
 
 .reveal-section {

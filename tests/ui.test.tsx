@@ -20,7 +20,7 @@ function mockMatchMedia(matchesDesktop = true) {
   });
 }
 
-describe('SPK2519 Showcase v3.0 UI, Editorial Craft, Responsive & Accessibility', () => {
+describe('SPK2519 Showcase v3.1 UI, Mobile/Tablet UX & Accessibility', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     window.location.hash = '#/overview';
@@ -51,14 +51,43 @@ describe('SPK2519 Showcase v3.0 UI, Editorial Craft, Responsive & Accessibility'
     });
   });
 
-  it('shows mobile search label and left-sliding drawer trigger when viewport is narrow', async () => {
+  it('shows mobile brand bar, drawer with explicit close button, bottom dock, sub-page pills, and action sheet', async () => {
     const user = userEvent.setup();
     mockMatchMedia(false);
     render(<App />);
 
+    expect(screen.getByText('SPK2519 Showcase')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'ค้นหา' })).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: 'เปิดเมนูโปรเจกต์' }));
-    expect(screen.getByRole('dialog', { name: 'เมนูโปรเจกต์' })).toBeInTheDocument();
+    const drawer = screen.getByRole('dialog', { name: 'เมนูโปรเจกต์' });
+    expect(drawer).toBeInTheDocument();
+    await user.click(within(drawer).getByRole('button', { name: 'ปิดเมนู' }));
+    expect(screen.queryByRole('dialog', { name: 'เมนูโปรเจกต์' })).not.toBeInTheDocument();
+
+    // Navigate to knp and test mobile Bottom Dock, SubpagePillStrip, and RepoActionSheet
+    window.location.hash = '#/repo/knp';
+    const { unmount } = render(<App />);
+    const bottomDock = screen.getByRole('navigation', { name: 'แถบควบคุมด้านล่าง' });
+    expect(within(bottomDock).getByRole('button', { name: 'แสดงผลเว็บ' })).toBeInTheDocument();
+    expect(within(bottomDock).getByRole('button', { name: 'โค้ดต้นฉบับ' })).toBeInTheDocument();
+
+    const subpageTabs = screen.getByRole('tablist', { name: 'เลือกหน้าย่อย' });
+    await user.click(within(subpageTabs).getByRole('tab', { name: /admin-gas\.html/i }));
+    expect(screen.getByTitle(/knp \(admin-gas\.html\)/i)).toHaveAttribute(
+      'src',
+      '/repos/knp/admin-gas.html',
+    );
+
+    const moreButtons = screen.getAllByRole('button', { name: 'เมนูเพิ่มเติมและข้อมูลโปรเจกต์' });
+    await user.click(moreButtons[0]!);
+    const sheet = screen.getByRole('dialog', { name: 'knp' });
+    expect(sheet).toBeInTheDocument();
+    expect(within(sheet).getByText(/DEMO MODE/)).toBeInTheDocument();
+    expect(within(sheet).getByRole('button', { name: 'โหลดใหม่' })).toBeInTheDocument();
+    await user.click(within(sheet).getByRole('button', { name: 'ปิดเมนู' }));
+    expect(screen.queryByRole('dialog', { name: 'knp' })).not.toBeInTheDocument();
+    unmount();
   });
 
   it('filters sidebar repositories via inline search and closes Command Palette on Enter', async () => {
@@ -94,8 +123,8 @@ describe('SPK2519 Showcase v3.0 UI, Editorial Craft, Responsive & Accessibility'
     const iframe = screen.getByTitle(/knp \(index\.html\)/i) as HTMLIFrameElement;
     expect(iframe.getAttribute('src')).toBe('/repos/knp/index.html');
 
-    const select = screen.getByLabelText('เลือกหน้าเว็บย่อย');
-    await user.selectOptions(select, 'admin-gas.html');
+    const selects = screen.getAllByLabelText('เลือกหน้าเว็บย่อย');
+    await user.selectOptions(selects[selects.length - 1]!, 'admin-gas.html');
     expect(screen.getByTitle(/knp \(admin-gas\.html\)/i)).toHaveAttribute(
       'src',
       '/repos/knp/admin-gas.html',
@@ -104,10 +133,12 @@ describe('SPK2519 Showcase v3.0 UI, Editorial Craft, Responsive & Accessibility'
     await user.click(screen.getByRole('button', { name: /มือถือ/ }));
     expect(screen.getByText(/MOBILE · 390 PX/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'ข้อมูลโปรเจกต์' }));
+    const infoButtons = screen.getAllByRole('button', { name: 'ข้อมูลโปรเจกต์' });
+    await user.click(infoButtons[infoButtons.length - 1]!);
     expect(screen.getByText(/DEMO MODE/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /โปรเจกต์ถัดไป/ }));
+    const nextButtons = screen.getAllByRole('button', { name: /โปรเจกต์ถัดไป/ });
+    await user.click(nextButtons[nextButtons.length - 1]!);
     await waitFor(() => {
       expect(window.location.hash).toContain('#/repo/knplive');
     });

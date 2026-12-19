@@ -3,8 +3,9 @@ import { useCallback, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getCatalog } from '@/catalog/loaders';
 import { IconButton } from '@/components/ui/IconButton';
+import { Logo } from '@/components/ui/Logo';
 import { ToastHost } from '@/components/ui/ToastHost';
-import { UI_TEXT } from '@/config/site';
+import { SITE_CONFIG, UI_TEXT } from '@/config/site';
 import { CommandPalette } from '@/features/command-palette/CommandPalette';
 import { MobileDrawer } from '@/features/sidebar/MobileDrawer';
 import { Sidebar } from '@/features/sidebar/Sidebar';
@@ -98,6 +99,7 @@ export function WorkspaceLayout({ children, showFloatingToggle = false }: Worksp
         <MobileDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)}>
           <Sidebar
             catalog={catalog}
+            onCloseDrawer={() => setDrawerOpen(false)}
             onNavigate={() => setDrawerOpen(false)}
             onOpenCommandPalette={() => {
               setDrawerOpen(false);
@@ -109,18 +111,23 @@ export function WorkspaceLayout({ children, showFloatingToggle = false }: Worksp
 
       <main className="flex-1 min-w-0 h-full flex flex-col overflow-hidden relative">
         {showFloatingToggle && (!isDesktop || sidebarCollapsed) && (
-          <div className="px-4 sm:px-6 h-[52px] border-b border-hairline flex items-center justify-between gap-2 shrink-0 bg-canvas">
-            <div className="flex items-center gap-2">
+          <div className="px-3 sm:px-6 h-[52px] border-b border-hairline flex items-center justify-between gap-2 shrink-0 bg-canvas">
+            <div className="flex items-center gap-2.5 min-w-0">
               <IconButton label={UI_TEXT.openSidebar} onClick={openSidebar}>
-                <PanelLeftOpen className="size-3.5" aria-hidden="true" />
+                <PanelLeftOpen className="size-4 lg:size-3.5" aria-hidden="true" />
               </IconButton>
-              <span className="text-[14px] font-medium text-ink">{UI_TEXT.overview}</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <Logo />
+                <span className="text-[14px] font-bold text-ink truncate">
+                  {SITE_CONFIG.siteName}
+                </span>
+              </div>
             </div>
             <button
               type="button"
               onClick={openPalette}
               aria-label={UI_TEXT.searchButton}
-              className="h-9 lg:h-7 px-3 lg:px-2.5 rounded-[8px] bg-surface-card border border-hairline text-[13px] lg:text-[12px] text-ink-muted hover:text-ink inline-flex items-center gap-2 cursor-pointer"
+              className="h-9 lg:h-7 px-3 lg:px-2.5 rounded-[8px] bg-surface-card border border-hairline text-[13px] lg:text-[12px] text-ink-muted hover:text-ink inline-flex items-center gap-2 cursor-pointer shrink-0"
             >
               <Search className="size-3.5 lg:size-3" aria-hidden="true" />
               <span className="lg:hidden">{UI_TEXT.searchButton}</span>

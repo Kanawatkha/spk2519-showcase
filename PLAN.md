@@ -119,3 +119,13 @@ Goal: verify the GitHub-Pages-ready v3.0 build across automated tests and real D
 - [x] Run live browser audit against `npm run preview` across **3 real viewports** — Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`) — testing Overview, Interactive Matrix, Mobile Drawer slide, `CommandPalette`, Preview (`pratan` & `facechk68`), and Code Viewer with zero console errors and zero horizontal overflow
 - [x] Update `PLAN.md`, `CLAUDE.md`, and `README.md` status to `v3.0.0` (GitHub Pages ready)
 - **Gate** — Complete (`v3.0.0` built, verified, and GitHub Pages ready)
+
+### Phase 14 (v3.1) - Mobile & Tablet Native-Feel Redesign
+Goal: eliminate left-aligned wrapped mobile/tablet toolbars and deliver a balanced, thumb-zone-first experience on phones (`390px`) and tablets (`768px`).
+
+- [x] Build reusable `src/components/ui/BottomSheet.tsx` (slide-up animation, `useFocusTrap`, drag handle, touch swipe-down-to-dismiss)
+- [x] Redesign `PreviewToolbar.tsx` into 3 clean tiers: Mobile `48px` single-row App Bar (`< 768px`), Tablet `52px` guaranteed single-row balanced bar (`768px–1023px`), Desktop `52px` full 3-zone toolbar (`>= 1024px`)
+- [x] Build `MobileBottomDock.tsx` (thumb-zone `<` / `[แสดงผลเว็บ | โค้ดต้นฉบับ]` / `>` + `safe-area-inset-bottom`), `SubpagePillStrip.tsx` (1-tap sub-page pills on `< md`), and `RepoActionSheet.tsx` (overflow actions + project info/demo notes in Bottom Sheet)
+- [x] Fix Mobile/Tablet Overview & Shell: full-width 4×3 Matrix on mobile + 2-column Hero on Tablet (`md:grid-cols-12`), brand header on mobile Overview, explicit `✕` close + swipe-left + `44px` touch targets in `MobileDrawer`/`SidebarItem`, 1-row compact `FileTreeList` + `CodeBlock` header + `sticky left-0` line numbers, and `ToastHost` centered above Bottom Dock on `< md`
+- [x] Verify all 6 quality gates (5 test files / 45 tests) and live Mobile (`390×844`) & Tablet (`768×1024`) browser screenshots with zero overflow and zero console errors
+- **Gate** — Complete (`v3.1.0` verified)

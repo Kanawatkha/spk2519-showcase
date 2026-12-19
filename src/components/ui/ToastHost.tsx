@@ -9,7 +9,11 @@ export function ToastHost({ toast, onDismiss }: ToastHostProps) {
   if (!toast) return null;
 
   return (
-    <div role="status" aria-live="polite" className="fixed bottom-4 right-4 z-50 anim-toast-in">
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed left-1/2 -translate-x-1/2 bottom-[76px] md:left-auto md:translate-x-0 md:bottom-4 md:right-4 z-50 anim-toast-in"
+    >
       <button
         type="button"
         onClick={onDismiss}

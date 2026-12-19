@@ -21,20 +21,22 @@ function renderFileIcon(kind: TrackedFile['kind']) {
 export function FileTreeList({ files, selectedPath, onSelect }: FileTreeListProps) {
   return (
     <div className="flex flex-col h-full bg-surface-card border-b md:border-b-0 md:border-r border-hairline">
-      <div className="px-3 py-2 border-b border-hairline flex items-center justify-between">
+      {/* Desktop rail header */}
+      <div className="hidden md:flex px-3 py-2 border-b border-hairline items-center justify-between">
         <span className="mono-xs text-ink-subtle">{UI_TEXT.filesLabel}</span>
         <span className="mono-xs text-ink-subtle tabular">{files.length}</span>
       </div>
 
-      {/* Compact dropdown on narrow viewports */}
-      <div className="p-2 md:hidden">
-        <label className="block">
+      {/* Compact 1-row file selector on mobile (< md) */}
+      <div className="px-3 py-1.5 flex items-center gap-2 md:hidden">
+        <span className="mono-xs text-ink-subtle tabular shrink-0">{files.length} FILES</span>
+        <label className="flex-1 min-w-0">
           <span className="sr-only">เลือกไฟล์</span>
           <select
             aria-label="เลือกไฟล์"
             value={selectedPath}
             onChange={(e) => onSelect(e.target.value)}
-            className="h-8 w-full rounded-[8px] bg-canvas border border-hairline px-2.5 font-mono text-[12px] text-ink"
+            className="h-9 w-full rounded-[8px] bg-canvas border border-hairline px-2.5 font-mono text-[12px] text-ink truncate"
           >
             {files.map((f) => (
               <option key={f.path} value={f.path}>
@@ -45,7 +47,7 @@ export function FileTreeList({ files, selectedPath, onSelect }: FileTreeListProp
         </label>
       </div>
 
-      {/* Desktop file rail */}
+      {/* Desktop & Tablet file rail */}
       <ul className="hidden md:flex flex-col gap-0.5 p-2 m-0 list-none overflow-y-auto flex-1">
         {files.map((file) => {
           const active = file.path === selectedPath;

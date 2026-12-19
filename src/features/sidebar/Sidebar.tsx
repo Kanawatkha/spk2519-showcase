@@ -1,4 +1,4 @@
-import { LayoutGrid, PanelLeftClose } from 'lucide-react';
+import { LayoutGrid, PanelLeftClose, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import type { CatalogFile } from '@/catalog/types';
@@ -13,11 +13,18 @@ import { SidebarSearch } from './SidebarSearch';
 type SidebarProps = {
   catalog: CatalogFile;
   onCollapse?: () => void;
+  onCloseDrawer?: () => void;
   onNavigate?: () => void;
   onOpenCommandPalette: () => void;
 };
 
-export function Sidebar({ catalog, onCollapse, onNavigate, onOpenCommandPalette }: SidebarProps) {
+export function Sidebar({
+  catalog,
+  onCollapse,
+  onCloseDrawer,
+  onNavigate,
+  onOpenCommandPalette,
+}: SidebarProps) {
   const [query, setQuery] = useState('');
 
   const filteredRepos = useMemo(() => {
@@ -54,6 +61,16 @@ export function Sidebar({ catalog, onCollapse, onNavigate, onOpenCommandPalette 
             <PanelLeftClose className="size-3.5" aria-hidden="true" />
           </IconButton>
         )}
+        {!onCollapse && onCloseDrawer && (
+          <button
+            type="button"
+            onClick={onCloseDrawer}
+            aria-label={UI_TEXT.closeMenu}
+            className="size-10 inline-flex items-center justify-center rounded-[8px] bg-canvas border border-hairline text-ink-muted hover:text-ink cursor-pointer shrink-0"
+          >
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* Single clean search bar */}
@@ -72,7 +89,7 @@ export function Sidebar({ catalog, onCollapse, onNavigate, onOpenCommandPalette 
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'flex items-center justify-between rounded-[8px] px-3 py-2 text-[13px] font-medium no-underline transition-colors',
+              'flex items-center justify-between rounded-[8px] px-3 min-h-[44px] lg:min-h-0 py-2.5 lg:py-2 text-[14px] lg:text-[13px] font-medium no-underline transition-colors',
               isActive
                 ? 'bg-surface-strong text-ink'
                 : 'text-ink-muted hover:text-ink hover:bg-surface-strong/50',
