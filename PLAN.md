@@ -129,3 +129,12 @@ Goal: eliminate left-aligned wrapped mobile/tablet toolbars and deliver a balanc
 - [x] Fix Mobile/Tablet Overview & Shell: full-width 4×3 Matrix on mobile + 2-column Hero on Tablet (`md:grid-cols-12`), brand header on mobile Overview, explicit `✕` close + swipe-left + `44px` touch targets in `MobileDrawer`/`SidebarItem`, 1-row compact `FileTreeList` + `CodeBlock` header + `sticky left-0` line numbers, and `ToastHost` centered above Bottom Dock on `< md`
 - [x] Verify all 6 quality gates (5 test files / 45 tests) and live Mobile (`390×844`) & Tablet (`768×1024`) browser screenshots with zero overflow and zero console errors
 - **Gate** — Complete (`v3.1.0` verified)
+
+### Phase 15 (v3.2) - Native Gesture Physics, Exit Transitions & Mobile Back-Button Stack
+Goal: fix CSS animation transform-lock on draggable overlays, add full enter/exit transitions on all overlays/toasts, and integrate mobile hardware/gesture Back navigation.
+
+- [x] Create `useAnimatedPresence.ts` (interruptible enter/exit lifecycle) and `useOverlayBackHandler.ts` (`history.pushState` / `popstate` overlay stack without mutating HashRouter URL)
+- [x] Upgrade `BottomSheet.tsx` & `MobileDrawer.tsx`: replace `@keyframes ... both` with CSS `transition` so live drag transforms track 1:1 at 60fps; add Pointer/Touch drag up (expand snap point) + drag down / swipe left (velocity-aware close) + live backdrop fade + scroll-top pull-down + background scroll lock
+- [x] Add smooth enter/exit transitions to `CommandPalette.tsx` and `ToastHost.tsx`, auto-center active pill in `SubpagePillStrip.tsx`, directional Prev/Next slide (`±14px`), and `overscroll-behavior-y: none` + `-webkit-tap-highlight-color: transparent` in `index.css`
+- [x] Verify via Vitest (`45/45` tests including real drag & `popstate` assertions) and real Chromium `390×844` drag-up/drag-down + `page.goBack()` audit
+- **Gate** — Complete (`v3.2.0` verified)

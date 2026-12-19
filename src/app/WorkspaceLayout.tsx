@@ -21,6 +21,7 @@ export type WorkspaceOutletContext = {
   openSidebar: () => void;
   showToast: (text: string) => void;
   stepRepo: (direction: -1 | 1, currentRepoId: string) => void;
+  stepDirection: -1 | 0 | 1;
 };
 
 type WorkspaceLayoutProps = {
@@ -37,6 +38,7 @@ export function WorkspaceLayout({ children, showFloatingToggle = false }: Worksp
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [stepDirection, setStepDirection] = useState<-1 | 0 | 1>(0);
   const { toast, showToast, dismissToast } = useToast();
 
   const closePalette = useCallback(() => setPaletteOpen(false), []);
@@ -58,6 +60,7 @@ export function WorkspaceLayout({ children, showFloatingToggle = false }: Worksp
       const nextIdx = idx === -1 ? 0 : (idx + direction + repos.length) % repos.length;
       const target = repos[nextIdx];
       if (target) {
+        setStepDirection(direction);
         navigate(buildRepoRoute(target.id));
       }
     },
@@ -100,7 +103,11 @@ export function WorkspaceLayout({ children, showFloatingToggle = false }: Worksp
           <Sidebar
             catalog={catalog}
             onCloseDrawer={() => setDrawerOpen(false)}
-            onNavigate={() => setDrawerOpen(false)}
+            onNavigate={() => {
+              setStepDirection(0);
+              setDrawerOpen(false);
+            }}
+            replaceHistory
             onOpenCommandPalette={() => {
               setDrawerOpen(false);
               setPaletteOpen(true);
@@ -136,7 +143,7 @@ export function WorkspaceLayout({ children, showFloatingToggle = false }: Worksp
           </div>
         )}
 
-        {children({ isDesktop, sidebarCollapsed, openSidebar, showToast, stepRepo })}
+        {children({ isDesktop, sidebarCollapsed, openSidebar, showToast, stepRepo, stepDirection })}
       </main>
 
       <CommandPalette catalog={catalog} isOpen={paletteOpen} onClose={closePalette} />

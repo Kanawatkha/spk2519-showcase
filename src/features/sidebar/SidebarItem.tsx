@@ -6,12 +6,14 @@ import { buildRepoRoute } from '@/lib/urls';
 type SidebarItemProps = {
   repo: RepoCatalogItem;
   onSelect?: () => void;
+  replaceHistory?: boolean;
 };
 
-export function SidebarItem({ repo, onSelect }: SidebarItemProps) {
+export function SidebarItem({ repo, onSelect, replaceHistory = false }: SidebarItemProps) {
   return (
     <NavLink
       to={buildRepoRoute(repo.id)}
+      replace={replaceHistory}
       onClick={onSelect}
       className={({ isActive }) =>
         cn(

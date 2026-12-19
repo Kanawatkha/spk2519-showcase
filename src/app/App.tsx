@@ -10,7 +10,7 @@ export function AppRoutes() {
 
   return (
     <WorkspaceLayout showFloatingToggle={isOverview}>
-      {({ isDesktop, sidebarCollapsed, openSidebar, showToast, stepRepo }) => (
+      {({ isDesktop, sidebarCollapsed, openSidebar, showToast, stepRepo, stepDirection }) => (
         <Routes>
           <Route path="/" element={<Navigate to="/overview" replace />} />
           <Route path="/overview" element={<OverviewPage />} />
@@ -22,6 +22,7 @@ export function AppRoutes() {
                 onOpenSidebar={openSidebar}
                 showToast={showToast}
                 stepRepo={stepRepo}
+                stepDirection={stepDirection}
               />
             }
           />

@@ -3,7 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { CatalogFile } from '@/catalog/types';
 import { UI_TEXT } from '@/config/site';
+import { useAnimatedPresence } from '@/hooks/useAnimatedPresence';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { useOverlayBackHandler } from '@/hooks/useOverlayBackHandler';
 import { cn } from '@/lib/cn';
 import { buildRepoRoute } from '@/lib/urls';
 
@@ -25,6 +27,8 @@ type PaletteEntry =
       isEmpty: boolean;
     };
 
+const EXIT_MS = 200;
+
 export function CommandPalette({ catalog, isOpen, onClose }: CommandPaletteProps) {
   const navigate = useNavigate();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -32,7 +36,9 @@ export function CommandPalette({ catalog, isOpen, onClose }: CommandPaletteProps
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const { mounted, visible } = useAnimatedPresence(isOpen, EXIT_MS);
   useFocusTrap(dialogRef, isOpen, onClose);
+  useOverlayBackHandler(isOpen, onClose, 'command-palette');
 
   useEffect(() => {
     if (isOpen) {
@@ -76,11 +82,13 @@ export function CommandPalette({ catalog, isOpen, onClose }: CommandPaletteProps
     setActiveIndex(0);
   }, [query]);
 
-  if (!isOpen) return null;
+  if (!mounted) return null;
 
   const openRoute = (route: string) => {
+    const st = window.history.state as { __spkOverlay?: string } | null;
+    const replace = st?.__spkOverlay === 'command-palette';
+    navigate(route, { replace });
     onClose();
-    navigate(route);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -107,20 +115,34 @@ export function CommandPalette({ catalog, isOpen, onClose }: CommandPaletteProps
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-[12vh] px-3 sm:px-4"
+      className={cn(
+        'fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-[12vh] px-3 sm:px-4',
+        !isOpen && 'pointer-events-none',
+      )}
       role="dialog"
       aria-modal="true"
       aria-label={UI_TEXT.commandTitle}
+      aria-hidden={!isOpen || undefined}
     >
       <div
-        className="fixed inset-0 bg-primary/35 backdrop-blur-[1px]"
         onClick={onClose}
         aria-hidden="true"
+        style={{
+          opacity: visible ? 1 : 0,
+          transition: 'opacity 200ms cubic-bezier(0.32, 0.72, 0, 1)',
+        }}
+        className="fixed inset-0 bg-primary/35 backdrop-blur-[1px] touch-none"
       />
       <div
         ref={dialogRef}
         onKeyDown={handleKeyDown}
-        className="relative z-10 w-full max-w-lg rounded-[12px] bg-canvas border border-hairline-strong overflow-hidden anim-palette-in"
+        style={{
+          opacity: visible ? 1 : 0,
+          transform: visible ? 'translateY(0) scale(1)' : 'translateY(8px) scale(0.97)',
+          transition:
+            'opacity 200ms cubic-bezier(0.32, 0.72, 0, 1), transform 200ms cubic-bezier(0.32, 0.72, 0, 1)',
+        }}
+        className="relative z-10 w-full max-w-lg rounded-[12px] bg-canvas border border-hairline-strong overflow-hidden will-change-transform"
       >
         <div className="px-4 h-12 flex items-center gap-2.5 border-b border-hairline">
           <Search className="size-4 text-ink-muted shrink-0" aria-hidden="true" />
@@ -143,7 +165,7 @@ export function CommandPalette({ catalog, isOpen, onClose }: CommandPaletteProps
           </button>
         </div>
 
-        <ul className="max-h-[70dvh] sm:max-h-[55vh] overflow-y-auto p-2 m-0 list-none">
+        <ul className="max-h-[70dvh] sm:max-h-[55vh] overflow-y-auto overscroll-contain p-2 m-0 list-none">
           {items.length === 0 ? (
             <li className="px-3 py-8 text-center text-[13px] text-ink-muted">
               {UI_TEXT.commandEmpty}
@@ -190,7 +212,7 @@ export function CommandPalette({ catalog, isOpen, onClose }: CommandPaletteProps
                         onClick={() => openRoute(item.codeRoute!)}
                         aria-label={`ดูโค้ดของ ${item.id}`}
                         title="ดูโค้ดต้นฉบับ"
-                        className="h-6 px-2 rounded-[6px] bg-surface-card border border-hairline text-[11px] font-mono text-ink-muted hover:text-ink inline-flex items-center gap-1 cursor-pointer shrink-0"
+                        className="h-7 sm:h-6 px-2 rounded-[6px] bg-surface-card border border-hairline text-[11px] font-mono text-ink-muted hover:text-ink inline-flex items-center gap-1 cursor-pointer shrink-0"
                       >
                         <Code2 className="size-3" aria-hidden="true" />
                         <span>CODE</span>

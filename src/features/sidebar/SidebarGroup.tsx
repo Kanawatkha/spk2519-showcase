@@ -5,9 +5,15 @@ type SidebarGroupProps = {
   category: CategoryMeta;
   repos: RepoCatalogItem[];
   onSelect?: () => void;
+  replaceHistory?: boolean;
 };
 
-export function SidebarGroup({ category, repos, onSelect }: SidebarGroupProps) {
+export function SidebarGroup({
+  category,
+  repos,
+  onSelect,
+  replaceHistory = false,
+}: SidebarGroupProps) {
   if (repos.length === 0) return null;
 
   return (
@@ -18,7 +24,12 @@ export function SidebarGroup({ category, repos, onSelect }: SidebarGroupProps) {
       </div>
       <div className="flex flex-col gap-0.5">
         {repos.map((repo) => (
-          <SidebarItem key={repo.id} repo={repo} onSelect={onSelect} />
+          <SidebarItem
+            key={repo.id}
+            repo={repo}
+            onSelect={onSelect}
+            replaceHistory={replaceHistory}
+          />
         ))}
       </div>
     </section>

@@ -20,6 +20,7 @@ type RepoWorkspacePageProps = {
   onOpenSidebar: () => void;
   showToast: (text: string) => void;
   stepRepo: (direction: -1 | 1, currentRepoId: string) => void;
+  stepDirection?: -1 | 0 | 1;
 };
 
 export function RepoWorkspacePage({
@@ -27,6 +28,7 @@ export function RepoWorkspacePage({
   onOpenSidebar,
   showToast,
   stepRepo,
+  stepDirection = 0,
 }: RepoWorkspacePageProps) {
   const { id } = useParams<{ id: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -94,6 +96,13 @@ export function RepoWorkspacePage({
     window.setTimeout(() => setReloadSpinning(false), 400);
   };
 
+  const stageAnimClass =
+    stepDirection === 1
+      ? 'anim-slide-from-right'
+      : stepDirection === -1
+        ? 'anim-slide-from-left'
+        : 'anim-view-fade';
+
   return (
     <div ref={stageRef} className="flex-1 min-h-0 flex flex-col bg-canvas">
       <PreviewToolbar
@@ -132,9 +141,11 @@ export function RepoWorkspacePage({
       </div>
 
       {repo.isEmpty ? (
-        <EmptyRepoState repo={repo} />
+        <div key={`${repo.id}:empty`} className={`flex-1 min-h-0 flex flex-col ${stageAnimClass}`}>
+          <EmptyRepoState repo={repo} />
+        </div>
       ) : viewMode === 'code' ? (
-        <div key={`${repo.id}:code`} className="flex-1 min-h-0 flex flex-col anim-view-fade">
+        <div key={`${repo.id}:code`} className={`flex-1 min-h-0 flex flex-col ${stageAnimClass}`}>
           <CodeViewer
             repo={repo}
             selectedFile={selectedFile}
@@ -143,7 +154,10 @@ export function RepoWorkspacePage({
           />
         </div>
       ) : activeEntry ? (
-        <div key={`${repo.id}:preview`} className="flex-1 min-h-0 flex flex-col anim-view-fade">
+        <div
+          key={`${repo.id}:preview`}
+          className={`flex-1 min-h-0 flex flex-col ${stageAnimClass}`}
+        >
           <PreviewFrame repo={repo} entry={activeEntry} viewport={viewport} reloadKey={reloadKey} />
         </div>
       ) : null}

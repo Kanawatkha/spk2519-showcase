@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,10 +20,10 @@ function mockMatchMedia(matchesDesktop = true) {
   });
 }
 
-describe('SPK2519 Showcase v3.1 UI, Mobile/Tablet UX & Accessibility', () => {
+describe('SPK2519 Showcase v3.2 UI, Native Gestures, Back-Button Stack & Accessibility', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
-    window.location.hash = '#/overview';
+    window.history.replaceState(null, '', '#/overview');
     mockMatchMedia(true);
   });
 
@@ -51,10 +51,10 @@ describe('SPK2519 Showcase v3.1 UI, Mobile/Tablet UX & Accessibility', () => {
     });
   });
 
-  it('shows mobile brand bar, drawer with explicit close button, bottom dock, sub-page pills, and action sheet', async () => {
+  it('supports mobile brand bar, drawer with exit animation, sub-page pills, and BottomSheet drag up/down + Back-button close', async () => {
     const user = userEvent.setup();
     mockMatchMedia(false);
-    render(<App />);
+    const { unmount: unmountOverview } = render(<App />);
 
     expect(screen.getByText('SPK2519 Showcase')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'ค้นหา' })).toBeInTheDocument();
@@ -63,10 +63,13 @@ describe('SPK2519 Showcase v3.1 UI, Mobile/Tablet UX & Accessibility', () => {
     const drawer = screen.getByRole('dialog', { name: 'เมนูโปรเจกต์' });
     expect(drawer).toBeInTheDocument();
     await user.click(within(drawer).getByRole('button', { name: 'ปิดเมนู' }));
-    expect(screen.queryByRole('dialog', { name: 'เมนูโปรเจกต์' })).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'เมนูโปรเจกต์' })).not.toBeInTheDocument();
+    });
+    unmountOverview();
 
-    // Navigate to knp and test mobile Bottom Dock, SubpagePillStrip, and RepoActionSheet
-    window.location.hash = '#/repo/knp';
+    // Navigate to knp and test mobile Bottom Dock, SubpagePillStrip, BottomSheet drag & Back button
+    window.history.replaceState(null, '', '#/repo/knp');
     const { unmount } = render(<App />);
     const bottomDock = screen.getByRole('navigation', { name: 'แถบควบคุมด้านล่าง' });
     expect(within(bottomDock).getByRole('button', { name: 'แสดงผลเว็บ' })).toBeInTheDocument();
@@ -79,18 +82,48 @@ describe('SPK2519 Showcase v3.1 UI, Mobile/Tablet UX & Accessibility', () => {
       '/repos/knp/admin-gas.html',
     );
 
+    // Open BottomSheet and drag handle UP to expand, then DOWN to close
     const moreButtons = screen.getAllByRole('button', { name: 'เมนูเพิ่มเติมและข้อมูลโปรเจกต์' });
     await user.click(moreButtons[0]!);
     const sheet = screen.getByRole('dialog', { name: 'knp' });
     expect(sheet).toBeInTheDocument();
     expect(within(sheet).getByText(/DEMO MODE/)).toBeInTheDocument();
-    expect(within(sheet).getByRole('button', { name: 'โหลดใหม่' })).toBeInTheDocument();
-    await user.click(within(sheet).getByRole('button', { name: 'ปิดเมนู' }));
-    expect(screen.queryByRole('dialog', { name: 'knp' })).not.toBeInTheDocument();
+
+    const handle = sheet.querySelector('[data-sheet-handle="true"]') as HTMLElement;
+    const panel = sheet.querySelector('[data-sheet-expanded]') as HTMLElement;
+    expect(panel.getAttribute('data-sheet-expanded')).toBe('false');
+
+    fireEvent(handle, new MouseEvent('pointerdown', { bubbles: true, clientY: 400 }));
+    fireEvent(handle, new MouseEvent('pointermove', { bubbles: true, clientY: 320 }));
+    fireEvent(handle, new MouseEvent('pointerup', { bubbles: true, clientY: 320 }));
+    expect(panel.getAttribute('data-sheet-expanded')).toBe('true');
+
+    fireEvent(handle, new MouseEvent('pointerdown', { bubbles: true, clientY: 200 }));
+    fireEvent(handle, new MouseEvent('pointermove', { bubbles: true, clientY: 460 }));
+    fireEvent(handle, new MouseEvent('pointerup', { bubbles: true, clientY: 460 }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'knp' })).not.toBeInTheDocument();
+    });
+
+    // Re-open BottomSheet and press mobile Back button (popstate): closes Sheet, stays on #/repo/knp
+    await user.click(moreButtons[0]!);
+    expect(screen.getByRole('dialog', { name: 'knp' })).toBeInTheDocument();
+    expect((window.history.state as { __spkOverlay?: string } | null)?.__spkOverlay).toBe(
+      'bottom-sheet',
+    );
+
+    window.history.replaceState(null, '', window.location.href);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'knp' })).not.toBeInTheDocument();
+    });
+    expect(window.location.hash).toContain('#/repo/knp');
+
     unmount();
   });
 
-  it('filters sidebar repositories via inline search and closes Command Palette on Enter', async () => {
+  it('filters sidebar repositories via inline search and closes Command Palette cleanly on Enter', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -116,7 +149,7 @@ describe('SPK2519 Showcase v3.1 UI, Mobile/Tablet UX & Accessibility', () => {
 
   it('renders knp with DEMO badge, non-colliding admin-gas.html entry, viewport switcher, Prev/Next, and Info accordion', async () => {
     const user = userEvent.setup();
-    window.location.hash = '#/repo/knp';
+    window.history.replaceState(null, '', '#/repo/knp');
     render(<App />);
 
     expect(screen.getByText('DEMO')).toBeInTheDocument();
@@ -162,7 +195,11 @@ describe('SPK2519 Showcase v3.1 UI, Mobile/Tablet UX & Accessibility', () => {
       }),
     );
 
-    window.location.hash = '#/repo/spk-50th-table-booking?view=code&file=booking.html';
+    window.history.replaceState(
+      null,
+      '',
+      '#/repo/spk-50th-table-booking?view=code&file=booking.html',
+    );
     render(<App />);
 
     await waitFor(() => {

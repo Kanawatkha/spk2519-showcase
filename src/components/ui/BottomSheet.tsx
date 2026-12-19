@@ -1,81 +1,234 @@
 import { X } from 'lucide-react';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { UI_TEXT } from '@/config/site';
+import { useAnimatedPresence } from '@/hooks/useAnimatedPresence';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { useOverlayBackHandler } from '@/hooks/useOverlayBackHandler';
+import { cn } from '@/lib/cn';
 
 type BottomSheetProps = {
   isOpen: boolean;
   onClose: () => void;
   title: string;
   children: ReactNode;
+  overlayId?: string;
 };
 
-export function BottomSheet({ isOpen, onClose, title, children }: BottomSheetProps) {
+const EXIT_MS = 280;
+
+export function BottomSheet({
+  isOpen,
+  onClose,
+  title,
+  children,
+  overlayId = 'bottom-sheet',
+}: BottomSheetProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
-  const startYRef = useRef<number | null>(null);
-  const [dragOffset, setDragOffset] = useState(0);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ startY: number; startTime: number; active: boolean }>({
+    startY: 0,
+    startTime: 0,
+    active: false,
+  });
 
+  const [dragY, setDragY] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  const { mounted, visible } = useAnimatedPresence(isOpen, EXIT_MS);
   useFocusTrap(sheetRef, isOpen, onClose);
+  useOverlayBackHandler(isOpen, onClose, overlayId);
 
-  if (!isOpen) return null;
+  // Reset expansion & drag offset whenever the sheet fully unmounts
+  useEffect(() => {
+    if (!mounted) {
+      setExpanded(false);
+      setDragY(0);
+      setIsDragging(false);
+    }
+  }, [mounted]);
 
-  const handleTouchStart = (event: React.TouchEvent) => {
-    const touch = event.touches[0];
-    if (!touch) return;
-    startYRef.current = touch.clientY;
+  // Prevent background page scroll while sheet is open
+  useEffect(() => {
+    if (!mounted) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mounted]);
+
+  const finishDragRef = useRef<(clientY: number) => void>(() => {});
+  const updateDragRef = useRef<(clientY: number) => void>(() => {});
+
+  const beginDrag = (clientY: number) => {
+    dragRef.current = { startY: clientY, startTime: performance.now(), active: true };
+    setIsDragging(true);
   };
 
-  const handleTouchMove = (event: React.TouchEvent) => {
-    const startY = startYRef.current;
-    const touch = event.touches[0];
-    if (startY === null || !touch) return;
-    const delta = touch.clientY - startY;
-    if (delta > 0) {
-      setDragOffset(delta);
+  const updateDrag = (clientY: number) => {
+    if (!dragRef.current.active) return;
+    const delta = clientY - dragRef.current.startY;
+    if (delta >= 0) {
+      setDragY(delta);
+    } else {
+      // Gentle rubber-band stretch upward so user feels tactile snap-up feedback
+      const resisted = -Math.min(44, Math.pow(Math.abs(delta), 0.75) * 2.2);
+      setDragY(resisted);
     }
   };
 
-  const handleTouchEnd = () => {
-    if (dragOffset > 64) {
-      setDragOffset(0);
-      startYRef.current = null;
-      onClose();
+  const finishDrag = (clientY: number) => {
+    if (!dragRef.current.active) return;
+    const delta = clientY - dragRef.current.startY;
+    const elapsed = Math.max(1, performance.now() - dragRef.current.startTime);
+    const velocity = delta / elapsed; // px per ms
+
+    dragRef.current.active = false;
+    setIsDragging(false);
+
+    // Downward dismiss or collapse from expanded
+    if (delta > 72 || (delta > 28 && velocity > 0.45)) {
+      if (expanded && delta < 160 && velocity < 0.85) {
+        setExpanded(false);
+        setDragY(0);
+      } else {
+        setDragY(0);
+        onClose();
+      }
       return;
     }
-    setDragOffset(0);
-    startYRef.current = null;
+
+    // Upward snap to expanded tall mode
+    if (delta < -36 || (delta < -16 && velocity < -0.35)) {
+      setExpanded(true);
+      setDragY(0);
+      return;
+    }
+
+    setDragY(0);
   };
+
+  updateDragRef.current = updateDrag;
+  finishDragRef.current = finishDrag;
+
+  useEffect(() => {
+    if (!isDragging) return;
+    const onMove = (event: PointerEvent) => updateDragRef.current(event.clientY);
+    const onUp = (event: PointerEvent) => finishDragRef.current(event.clientY);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, [isDragging]);
+
+  if (!mounted) return null;
+
+  const handleHeaderPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    beginDrag(event.clientY);
+  };
+
+  const handleHeaderPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    updateDrag(event.clientY);
+  };
+
+  const handleHeaderPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture?.(event.pointerId);
+    }
+    finishDrag(event.clientY);
+  };
+
+  // Allow dragging down smoothly from the body content when already scrolled to top
+  const handleBodyTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    const body = bodyRef.current;
+    const touch = event.touches[0];
+    if (!body || !touch || body.scrollTop > 0) return;
+    dragRef.current = { startY: touch.clientY, startTime: performance.now(), active: false };
+  };
+
+  const handleBodyTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    const body = bodyRef.current;
+    const touch = event.touches[0];
+    if (!body || !touch) return;
+    const delta = touch.clientY - dragRef.current.startY;
+    if (!dragRef.current.active) {
+      if (body.scrollTop <= 0 && delta > 8) {
+        dragRef.current.active = true;
+        setIsDragging(true);
+      } else {
+        return;
+      }
+    }
+    updateDrag(touch.clientY);
+  };
+
+  const handleBodyTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const touch = event.changedTouches[0];
+    if (!dragRef.current.active || !touch) return;
+    finishDrag(touch.clientY);
+  };
+
+  const backdropOpacity = visible ? Math.max(0.08, 1 - Math.max(0, dragY) / 320) : 0;
+  const sheetTransform = !visible
+    ? 'translateY(100%)'
+    : dragY !== 0
+      ? `translateY(${dragY}px)`
+      : 'translateY(0)';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center"
+      className={cn(
+        'fixed inset-0 z-50 flex items-end justify-center',
+        !isOpen && 'pointer-events-none',
+      )}
       role="dialog"
       aria-modal="true"
       aria-label={title}
+      aria-hidden={!isOpen || undefined}
     >
       <div
-        className="fixed inset-0 bg-primary/35 backdrop-blur-[1px] anim-backdrop"
         onClick={onClose}
         aria-hidden="true"
+        style={{
+          opacity: backdropOpacity,
+          transition: isDragging ? 'none' : 'opacity 240ms cubic-bezier(0.32, 0.72, 0, 1)',
+        }}
+        className="fixed inset-0 bg-primary/35 backdrop-blur-[1px] touch-none"
       />
       <div
         ref={sheetRef}
-        style={
-          dragOffset > 0
-            ? { transform: `translateY(${dragOffset}px)`, transition: 'none' }
-            : undefined
-        }
-        className="relative z-10 w-full max-w-lg rounded-t-[16px] bg-canvas border-t border-x border-hairline-strong max-h-[82dvh] flex flex-col anim-sheet-up pb-[env(safe-area-inset-bottom)]"
+        data-sheet-expanded={expanded ? 'true' : 'false'}
+        style={{
+          transform: sheetTransform,
+          transition: isDragging
+            ? 'none'
+            : 'transform 280ms cubic-bezier(0.32, 0.72, 0, 1), max-height 280ms cubic-bezier(0.32, 0.72, 0, 1), min-height 280ms cubic-bezier(0.32, 0.72, 0, 1)',
+        }}
+        className={cn(
+          'relative z-10 w-full max-w-lg rounded-t-[16px] bg-canvas border-t border-x border-hairline-strong flex flex-col pb-[env(safe-area-inset-bottom)] will-change-transform',
+          expanded ? 'min-h-[82dvh] max-h-[92dvh]' : 'max-h-[76dvh]',
+        )}
       >
         <div
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          className="pt-2.5 pb-2 px-4 border-b border-hairline shrink-0"
+          data-sheet-handle="true"
+          onPointerDown={handleHeaderPointerDown}
+          onPointerMove={handleHeaderPointerMove}
+          onPointerUp={handleHeaderPointerUp}
+          onPointerCancel={handleHeaderPointerUp}
+          className="pt-2.5 pb-2 px-4 border-b border-hairline shrink-0 touch-none select-none cursor-grab active:cursor-grabbing"
         >
           <div
             aria-hidden="true"
-            className="mx-auto mb-2.5 h-1 w-9 rounded-full bg-hairline-strong"
+            className="mx-auto mb-2.5 h-1.5 w-10 rounded-full bg-hairline-strong"
           />
           <div className="flex items-center justify-between gap-2">
             <h2 className="m-0 text-[15px] font-bold text-ink truncate">{title}</h2>
@@ -90,7 +243,15 @@ export function BottomSheet({ isOpen, onClose, title, children }: BottomSheetPro
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-3">{children}</div>
+        <div
+          ref={bodyRef}
+          onTouchStart={handleBodyTouchStart}
+          onTouchMove={handleBodyTouchMove}
+          onTouchEnd={handleBodyTouchEnd}
+          className="flex-1 overflow-y-auto overscroll-contain px-4 py-3"
+        >
+          {children}
+        </div>
       </div>
     </div>
   );

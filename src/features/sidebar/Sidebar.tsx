@@ -15,6 +15,7 @@ type SidebarProps = {
   onCollapse?: () => void;
   onCloseDrawer?: () => void;
   onNavigate?: () => void;
+  replaceHistory?: boolean;
   onOpenCommandPalette: () => void;
 };
 
@@ -23,6 +24,7 @@ export function Sidebar({
   onCollapse,
   onCloseDrawer,
   onNavigate,
+  replaceHistory = false,
   onOpenCommandPalette,
 }: SidebarProps) {
   const [query, setQuery] = useState('');
@@ -45,6 +47,7 @@ export function Sidebar({
       <div className="px-4 h-[52px] flex items-center justify-between gap-2 shrink-0 border-b border-hairline">
         <NavLink
           to="/overview"
+          replace={replaceHistory}
           onClick={onNavigate}
           className="flex items-center gap-2.5 no-underline text-ink min-w-0"
         >
@@ -86,6 +89,7 @@ export function Sidebar({
       <nav aria-label="รายการโปรเจกต์" className="flex-1 overflow-y-auto px-2 py-2.5">
         <NavLink
           to="/overview"
+          replace={replaceHistory}
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
@@ -114,6 +118,7 @@ export function Sidebar({
               category={cat}
               repos={filteredRepos.filter((r) => r.category === cat.id)}
               onSelect={onNavigate}
+              replaceHistory={replaceHistory}
             />
           ))
         )}
