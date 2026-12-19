@@ -1,0 +1,213 @@
+{
+  "categories": [
+    {
+      "id": "events-50th",
+      "labelTh": "งานครบรอบ 50 ปีโรงเรียน",
+      "labelMono": "50TH ANNIVERSARY EVENTS"
+    },
+    {
+      "id": "media-knp",
+      "labelTh": "สื่อออนไลน์ KNP LIVE",
+      "labelMono": "KNP EDUCATIONAL MEDIA"
+    },
+    {
+      "id": "attendance",
+      "labelTh": "ระบบเช็คชื่อด้วยใบหน้า",
+      "labelMono": "FACE ATTENDANCE SYSTEMS"
+    },
+    {
+      "id": "student-life",
+      "labelTh": "กิจกรรมสภานักเรียน",
+      "labelMono": "STUDENT COUNCIL"
+    }
+  ],
+  "repos": {
+    "spk-photo-share": {
+      "category": "events-50th",
+      "sortOrder": 1,
+      "titleTh": "พอร์ทัลแชร์ภาพถ่ายงานครบรอบ 50 ปี (SOMPOY PHOTO SHARE)",
+      "summaryTh": "หน้าเว็บประชาสัมพันธ์และรวมลิงก์อัลบั้ม Google Photos สำหรับงานทอดผ้าป่าสามัคคีเพื่อการศึกษา ครบรอบ 50 ปี โรงเรียนส้มป่อยพิทยาคม",
+      "techStack": ["HTML", "CSS", "Google Fonts", "GitHub Pages"],
+      "simulatedCamera": false,
+      "demoNotesTh": null,
+      "entries": [
+        {
+          "labelTh": "หน้าหลัก (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "spk-50th-table-booking": {
+      "category": "events-50th",
+      "sortOrder": 2,
+      "titleTh": "ระบบจองโต๊ะจีน งานครบรอบ 50 ปี โรงเรียนส้มป่อยพิทยาคม",
+      "summaryTh": "หน้า Landing Page ประชาสัมพันธ์งานวันที่ 30 ธันวาคม 2569 พร้อมผังจองโต๊ะจีนแบบโต้ตอบได้และระบบจัดการผู้ดูแล (Demo)",
+      "techStack": ["HTML", "JavaScript", "Mock Google Apps Script", "Google Fonts"],
+      "simulatedCamera": false,
+      "demoNotesTh": "แยกหน้าจองโต๊ะเป็น booking.html และจำลอง google.script.run ด้วยข้อมูลโต๊ะ 84 โต๊ะ สามารถทดลองคลิกจองโต๊ะและเข้าเมนูผู้ดูแล (PIN: 123456) ได้ทันทีโดยไม่ส่งข้อมูลจริง",
+      "entries": [
+        {
+          "labelTh": "หน้าประชาสัมพันธ์ (index.html)",
+          "path": "index.html"
+        },
+        {
+          "labelTh": "ผังจองโต๊ะจีน (booking.html)",
+          "path": "booking.html"
+        }
+      ]
+    },
+    "knp": {
+      "category": "media-knp",
+      "sortOrder": 1,
+      "titleTh": "KNP LIVE STREAM | สื่อออนไลน์และระบบรับคำของาน",
+      "summaryTh": "พอร์ทัลบริการผลิตสื่อ ถ่ายทอดสด และรับคำขอจ้างงานของครูณัฐพล พร้อมระบบคิวงาน หน้าแอดมินเว็บ และแดชบอร์ด GAS (Demo)",
+      "techStack": ["HTML", "CSS", "JavaScript", "Mock GAS API", "YouTube"],
+      "simulatedCamera": false,
+      "demoNotesTh": "จำลอง API สถิติผู้เข้าชม คิวรับงาน และฟอร์มส่งคำขอ (ส่งแล้วเพิ่มขึ้นตารางทันที) พร้อมหน้า admin.html และ admin-gas.html ที่เข้าใช้งานได้ทันทีโดยไม่ยิง Google Sheets จริง",
+      "entries": [
+        {
+          "labelTh": "หน้าหลัก (index.html)",
+          "path": "index.html"
+        },
+        {
+          "labelTh": "หน้าแอดมินเว็บ (admin.html)",
+          "path": "admin.html"
+        },
+        {
+          "labelTh": "หน้าแอดมิน GAS (admin-gas.html)",
+          "path": "admin-gas.html"
+        }
+      ]
+    },
+    "knplive": {
+      "category": "media-knp",
+      "sortOrder": 2,
+      "titleTh": "KNP LIVE (คลังเตรียมการ — ยังไม่มีไฟล์)",
+      "summaryTh": "Repository เปล่าบน GitHub ที่สร้างไว้คู่กับโปรเจกต์สื่อออนไลน์สไตล์ครูณัฐพล (0 commits)",
+      "techStack": ["GitHub Repository"],
+      "simulatedCamera": false,
+      "demoNotesTh": null,
+      "entries": []
+    },
+    "facechk68": {
+      "category": "attendance",
+      "sortOrder": 1,
+      "titleTh": "ระบบเช็คชื่อนักเรียนอัจฉริยะ (facechk68)",
+      "summaryTh": "เวอร์ชันล่าสุดของระบบเช็คชื่อด้วยใบหน้าแบบ Single-file พร้อมกราฟสถิติ ส่งออก Excel และหน้าสแกนกล้องจำลอง (Demo)",
+      "techStack": ["HTML", "Tailwind CSS", "Simulated Camera", "Chart.js", "SheetJS", "Lucide"],
+      "simulatedCamera": true,
+      "demoNotesTh": "ปิด prompt() ตั้งค่า GAS และแทนกล้องเว็บแคมด้วย Simulated Camera Canvas พร้อมข้อมูลนักเรียน 6 คน รายวิชา และประวัติเข้าเรียนให้กราฟกับปุ่มส่งออก Excel ทำงานได้ทันที",
+      "entries": [
+        {
+          "labelTh": "ระบบเช็คชื่อ (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "spkchk-v5": {
+      "category": "attendance",
+      "sortOrder": 2,
+      "titleTh": "ระบบเช็คชื่อนักเรียนอัจฉริยะ (spkchk-v5)",
+      "summaryTh": "เวอร์ชัน v5 แบบไฟล์เดียวขนาดใหญ่ ขยายความสามารถตรวจจับใบหน้า รายงานสถิติด้วย Chart.js และส่งออก Excel",
+      "techStack": ["HTML", "Tailwind CSS", "Simulated Camera", "Chart.js", "SheetJS", "Lucide"],
+      "simulatedCamera": true,
+      "demoNotesTh": "ปิด prompt() และจำลองกล้องสแกนใบหน้าบน Canvas พร้อมข้อมูลรายวิชา นักเรียน รายงานรายวัน และส่งออก Excel ในตัว",
+      "entries": [
+        {
+          "labelTh": "ระบบเช็คชื่อ v5 (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "spkchk-v55": {
+      "category": "attendance",
+      "sortOrder": 3,
+      "titleTh": "ระบบเช็คชื่อนักเรียนอัจฉริยะ (spkchk-v55)",
+      "summaryTh": "เวอร์ชันต่อยอด v5.5 สำหรับเช็คชื่อด้วยใบหน้า พร้อมระบบส่งออกข้อมูลตารางเรียนเป็นไฟล์ Excel",
+      "techStack": ["HTML", "Tailwind CSS", "Simulated Camera", "Chart.js", "SheetJS", "Lucide"],
+      "simulatedCamera": true,
+      "demoNotesTh": "ปิด prompt() และจำลองกล้องสแกนใบหน้าบน Canvas พร้อมข้อมูลนักเรียน รายวิชา และประวัติเช็คชื่อสำหรับทดลองใช้งานทุกแท็บ",
+      "entries": [
+        {
+          "labelTh": "ระบบเช็คชื่อ v5.5 (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "spkchk-v4": {
+      "category": "attendance",
+      "sortOrder": 4,
+      "titleTh": "ระบบเช็คชื่อนักเรียนอัจฉริยะ (spkchk-v4)",
+      "summaryTh": "เวอร์ชัน v4 ที่เพิ่มโมดูล SheetJS สำหรับส่งออกรายงานการเข้าเรียนเป็นไฟล์สเปรดชีต",
+      "techStack": ["HTML", "Tailwind CSS", "Simulated Camera", "Chart.js", "SheetJS", "Lucide"],
+      "simulatedCamera": true,
+      "demoNotesTh": "ปิด prompt() และจำลองกล้องสแกนใบหน้าบน Canvas พร้อมข้อมูลตัวอย่างสำหรับแดชบอร์ด รายงาน และการส่งออก Excel",
+      "entries": [
+        {
+          "labelTh": "ระบบเช็คชื่อ v4 (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "scanchkv4": {
+      "category": "attendance",
+      "sortOrder": 5,
+      "titleTh": "ระบบเช็คชื่อนักเรียนอัจฉริยะ (scanchkv4)",
+      "summaryTh": "เวอร์ชันคู่ขนานในสาย v4 ที่รองรับการสแกนใบหน้าจำลอง กราฟสรุปผล และส่งออกไฟล์ Excel",
+      "techStack": ["HTML", "Tailwind CSS", "Simulated Camera", "Chart.js", "SheetJS", "Lucide"],
+      "simulatedCamera": true,
+      "demoNotesTh": "ปิด prompt() และจำลองกล้องสแกนใบหน้าบน Canvas พร้อมข้อมูลตัวอย่างสำหรับแดชบอร์ด รายงาน และการส่งออก Excel",
+      "entries": [
+        {
+          "labelTh": "ระบบเช็คชื่อ scanchkv4 (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "scan68": {
+      "category": "attendance",
+      "sortOrder": 6,
+      "titleTh": "ระบบเช็คชื่อนักเรียนอัจฉริยะ รุ่นปี 68 (scan68)",
+      "summaryTh": "เวอร์ชันต้นแบบปี 2568 แบบน้ำหนักเบา แสดงกราฟ Pie/Bar และสแกนใบหน้าจำลองบน Canvas",
+      "techStack": ["HTML", "Tailwind CSS", "Simulated Camera", "Chart.js", "Lucide"],
+      "simulatedCamera": true,
+      "demoNotesTh": "ข้ามหน้าจอตั้งค่า GAS อัตโนมัติ แสดงกราฟ Pie/Bar จากข้อมูลตัวอย่าง และแทนที่กล้องจริงด้วย Simulated Camera Canvas",
+      "entries": [
+        {
+          "labelTh": "ระบบเช็คชื่อ scan68 (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "scan": {
+      "category": "attendance",
+      "sortOrder": 7,
+      "titleTh": "ระบบเช็คชื่อนักเรียนอัจฉริยะ รุ่นเริ่มต้น (scan)",
+      "summaryTh": "โปรเจกต์ต้นแบบรุ่นแรกสุดของระบบเช็คชื่อด้วยใบหน้า ก่อนพัฒนาต่อยอดเป็นรุ่น v4, v5 และ facechk68",
+      "techStack": ["HTML", "Tailwind CSS", "Simulated Camera", "Chart.js", "Lucide"],
+      "simulatedCamera": true,
+      "demoNotesTh": "ข้ามหน้าจอตั้งค่า GAS อัตโนมัติ แสดงกราฟ Pie/Bar จากข้อมูลตัวอย่าง และแทนที่กล้องจริงด้วย Simulated Camera Canvas",
+      "entries": [
+        {
+          "labelTh": "ระบบเช็คชื่อรุ่นเริ่มต้น (index.html)",
+          "path": "index.html"
+        }
+      ]
+    },
+    "pratan": {
+      "category": "student-life",
+      "sortOrder": 1,
+      "titleTh": "ระบบเลือกตั้งประธานนักเรียน (pratan)",
+      "summaryTh": "เว็บแอปเลือกตั้งประธานนักเรียนแบบหน้าเดียว แสดงกราฟผลคะแนน โหวตทดลอง และจัดการผู้สมัครได้จริง (Demo)",
+      "techStack": ["HTML", "Font Awesome", "Chart.js", "SweetAlert2", "Mock GAS"],
+      "simulatedCamera": false,
+      "demoNotesTh": "จำลอง google.script.run พร้อมผู้สมัคร 4 เบอร์ รองรับการสลับดู Dashboard กราฟคะแนน ทดลองกดโหวต และเข้า Admin Panel (admin / 1234) เพื่อเพิ่ม/แก้ไข/ลบผู้สมัคร",
+      "entries": [
+        {
+          "labelTh": "หน้าเลือกตั้ง (index.html)",
+          "path": "index.html"
+        }
+      ]
+    }
+  }
+}

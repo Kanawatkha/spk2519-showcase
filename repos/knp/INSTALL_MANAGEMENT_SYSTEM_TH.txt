@@ -1,0 +1,72 @@
+คู่มือติดตั้งระบบรับงานออนไลน์ KNP LIVE (Version 1)
+====================================================
+
+ไฟล์ในชุดนี้
+- index.html และ assets/ : เว็บไซต์เดิม พร้อมฟอร์มรับคำขอออนไลน์
+- google-apps-script/Code.gs : Backend สำหรับรับคำขอและบันทึก Google Sheets
+- README.txt : ข้อควรทราบและรายการทดสอบ
+
+ภาพรวม
+ลูกค้า -> แบบฟอร์มเว็บไซต์ -> Google Apps Script -> Google Sheets
+สามารถเปิดการแจ้งเตือนทางอีเมลได้โดยตั้งค่า NOTIFY_EMAIL ใน Script Properties
+
+ส่วน A: สร้าง Google Sheets
+1. ลงชื่อเข้าใช้บัญชี Google ที่จะเป็นเจ้าของระบบ
+2. สร้าง Google Spreadsheet ใหม่ ชื่อ KNP LIVE Requests
+3. คัดลอก Spreadsheet ID จาก URL ระหว่าง /d/ และ /edit
+4. อย่าเปิดแชร์ชีตเป็นสาธารณะ ให้แชร์เฉพาะผู้ดูแลที่จำเป็นเท่านั้น
+
+ส่วน B: ติดตั้ง Apps Script
+1. ใน Google Sheets เลือก Extensions > Apps Script
+2. วางเนื้อหาจาก google-apps-script/Code.gs ลงใน Code.gs แล้ว Save
+3. ไปที่ Project Settings (รูปเฟือง) > Script Properties > Add script property
+   - Property: SPREADSHEET_ID
+   - Value: วาง Spreadsheet ID ที่คัดลอกไว้
+4. (ไม่บังคับ) เพิ่ม Script Property ชื่อ NOTIFY_EMAIL แล้วใส่อีเมลผู้ดูแล
+5. กลับหน้า Editor เลือกฟังก์ชัน setupKnpLiveSheet แล้วกด Run
+6. อนุญาตสิทธิ์ Google Sheets และ Mail (หากเปิดแจ้งเตือนอีเมล)
+7. ตรวจสอบว่าแท็บ KNP_LIVE_Requests ถูกสร้างใน Spreadsheet
+
+ส่วน C: Deploy Web App
+1. กด Deploy > New deployment
+2. เลือกประเภท Web app
+3. Execute as: Me
+4. Who has access: Anyone (จำเป็นเพื่อให้ลูกค้าส่งแบบฟอร์มได้)
+5. กด Deploy และคัดลอก URL ที่ลงท้ายด้วย /exec
+6. หมายเหตุ: URL เป็น endpoint สาธารณะสำหรับส่งคำขอเท่านั้น ไม่มี API อ่านข้อมูลหรือแก้ไขข้อมูลลูกค้า
+
+ส่วน D: เชื่อมเว็บไซต์
+1. เปิด index.html ด้วยโปรแกรมแก้ไขข้อความ
+2. ค้นหา PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE
+3. แทนที่ด้วย URL /exec จากขั้นตอน C โดยใส่ภายในเครื่องหมายอัญประกาศ
+4. บันทึกไฟล์
+5. อัปโหลด index.html และโฟลเดอร์ assets/ ไปยัง Repository GitHub ของเว็บไซต์
+   โดยวาง index.html ที่ Root และคงโฟลเดอร์ assets ไว้
+6. รอ GitHub Pages deploy แล้วเปิด https://spk2519-debug.github.io/knp/
+
+ส่วน E: ทดสอบ
+1. เปิดเว็บไซต์และกดปุ่มขอใบเสนอราคา
+2. กรอกข้อมูลทดสอบและติ๊กยินยอมให้ใช้ข้อมูล
+3. กดส่งคำขอ
+4. เปิด Google Sheets ตรวจสอบว่ามีแถวใหม่ใน KNP_LIVE_Requests
+5. หากตั้ง NOTIFY_EMAIL ให้ตรวจสอบกล่องจดหมายผู้ดูแล
+6. ลบข้อมูลทดสอบออกจากชีตเมื่อทดสอบเสร็จ
+
+ข้อจำกัดสำคัญของการส่งจาก GitHub Pages
+- เว็บเบราว์เซอร์ส่ง POST ไป Apps Script แบบ no-cors ได้ แต่จะไม่อนุญาตให้หน้าเว็บอ่านผลตอบกลับจาก Google ได้
+- ดังนั้นข้อความบนหน้าเว็บระบุเพียงว่าส่งคำขอออกจากเว็บไซต์แล้ว ไม่ยืนยันว่าบันทึกลงชีตสำเร็จ
+- ให้ยืนยันผลจริงด้วยการตรวจสอบ Google Sheets หรือการแจ้งเตือนอีเมล
+- ถ้าต้องการแสดงเลขคำขอ/ผลสำเร็จแบบยืนยันได้ ต้องเพิ่ม API gateway/backend ที่รองรับ CORS และการยืนยันผลตอบกลับในระยะถัดไป
+
+ความปลอดภัยและข้อมูลส่วนบุคคล
+- อย่าใส่รหัสผ่าน, Admin Key, Spreadsheet ID หรือข้อมูลลับใน index.html
+- Google Sheet ต้องเป็น Private และแชร์เฉพาะผู้ดูแล
+- Apps Script รุ่นนี้ไม่มี endpoint สำหรับอ่าน/แก้ไขข้อมูลจากสาธารณะ
+- มี honeypot ขั้นต้นและตรวจสอบรูปแบบข้อมูล แต่ endpoint สาธารณะยังอาจได้รับสแปมได้
+- สำหรับการใช้งานจริงควรเพิ่ม CAPTCHA/anti-abuse, rate limiting ผ่านบริการ Backend และนโยบายการเก็บรักษาข้อมูล
+- แจ้งวัตถุประสงค์การใช้ข้อมูลแก่ลูกค้า และเก็บข้อมูลเท่าที่จำเป็น
+- การเปิด Anyone หมายถึงผู้ที่ทราบ URL สามารถเรียก endpoint ส่งคำขอได้ อย่าเผยแพร่ข้อมูลส่วนตัวใน URL
+
+การแก้ไข/อัปเดต Apps Script
+หากแก้ไข Code.gs หลัง Deploy ให้ไปที่ Deploy > Manage deployments > Edit > New version > Deploy
+หากเปลี่ยน URL /exec ให้แก้ URL ใน index.html และเผยแพร่ GitHub Pages ใหม่

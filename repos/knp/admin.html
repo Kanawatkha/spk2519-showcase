@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNP LIVE | ระบบจัดการงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#092746;--blue:#0c568b;--gold:#ffc928;--bg:#f2f6fb;--muted:#718096;--line:#e3ebf4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#19344e;font-family:Prompt,sans-serif}
+button,input,select,textarea{font:inherit}.top{background:linear-gradient(110deg,#071d36,#0d578c);color:#fff;padding:22px max(22px,calc((100% - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font:600 25px Kanit,sans-serif}.brand small{display:block;font:400 12px Prompt;color:#cfe4f6;letter-spacing:1px}
+.wrap{max-width:1240px;margin:26px auto;padding:0 20px}.login,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 28px #102d4c0c}
+.login{max-width:480px;margin:65px auto;padding:28px}.login h2{margin:0 0 8px;font:600 24px Kanit}.muted{color:var(--muted);font-size:13px}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-size:12px;font-weight:600}
+input,select,textarea{width:100%;border:1px solid #d7e2ed;border-radius:10px;padding:11px 12px;background:#fbfdff;color:#19344e;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#1682c4;box-shadow:0 0 0 3px #1682c41c}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--gold);color:#142b43;font-weight:600;cursor:pointer}
+.btn.secondary{background:#eaf2f9;color:#174c75}.btn.dark{background:#123e69;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}.headerline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+.headerline h1{font:600 27px Kanit;margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 6px 20px #102d4c08}
+.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font:600 30px Kanit;color:var(--navy);margin-top:5px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;padding:15px;margin-bottom:14px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:850px}.table th,.table td{padding:13px 12px;border-bottom:1px solid #edf1f5;text-align:left;font-size:12px;vertical-align:top}.table th{color:#61758a;background:#f8fafc;font-weight:600}.table tr:hover td{background:#fbfdff}
+.status{display:inline-block;padding:5px 9px;border-radius:99px;background:#edf4fb;color:#245477;font-size:11px;white-space:nowrap}.status.new{background:#fff4d6;color:#946000}.status.done{background:#e5f7eb;color:#176238}.status.cancel{background:#fdeaea;color:#a42d2d}
+.detail-btn{border:1px solid #d7e5f1;background:#fff;color:#075c98;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:11px}
+.empty{text-align:center;padding:45px;color:#8393a3}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail-box{background:#f6f9fc;border-radius:10px;padding:12px;font-size:13px}.detail-box small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.modal{position:fixed;inset:0;background:#06172cbb;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{width:min(100%,680px);max-height:92vh;overflow:auto;background:#fff;border-radius:17px;padding:23px;position:relative}.close{position:absolute;right:15px;top:12px;border:0;background:#edf3f8;border-radius:50%;width:34px;height:34px;font-size:23px;cursor:pointer}.dialog h2{font:600 23px Kanit;margin:0 40px 15px 0}
+.dialog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.note{background:#fff8e6;border:1px solid #f5e2a8;color:#785a11;padding:11px 13px;border-radius:10px;font-size:11px;margin-top:14px}
+#toast{position:fixed;right:20px;bottom:20px;background:#102d4c;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 10px 30px #0003;display:none;z-index:20;font-size:13px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+@media(max-width:520px){.top{padding:17px 18px}.wrap{padding:0 12px;margin:17px auto}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:25px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.detail-grid,.dialog-grid{grid-template-columns:1fr}.full{grid-column:auto}.login{margin:35px 12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">KNP LIVE <small>MANAGEMENT SYSTEM</small></div><div id="topUser" class="muted" style="color:#d7e9f8">ระบบผู้ดูแล</div></header>
+
+<section id="loginView" class="login">
+  <h2>เข้าสู่ระบบผู้ดูแล (Demo)</h2>
+  <p class="muted">โหมดสาธิต: กรอกค่าตัวอย่างไว้ให้พร้อมแล้ว กดปุ่มเข้าสู่ระบบเพื่อดูตัวอย่างหน้าจัดการงานได้เลย</p>
+  <label class="field">Demo Endpoint<input id="apiUrl" value="demo://knp-admin" placeholder="demo://knp-admin"></label>
+  <label class="field">Admin Key<input id="adminKey" type="password" value="demo-key" placeholder="demo-key"></label>
+  <button class="btn" id="loginBtn" style="width:100%">เข้าสู่ระบบโหมดตัวอย่าง</button>
+  <p class="muted" id="loginMessage"></p>
+</section>
+
+<main id="appView" class="wrap hidden">
+  <div class="headerline"><div><h1>ภาพรวมการจัดการงาน</h1><div class="muted">คำขอใช้บริการ ลูกค้า และสถานะการดำเนินงาน</div></div>
+    <div class="toolbar"><button class="btn secondary" id="exportBtn">ส่งออก CSV</button><button class="btn secondary" id="refreshBtn">รีเฟรช</button><button class="btn dark" id="logoutBtn">ออกจากระบบ</button></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>คำขอทั้งหมด</span><strong id="statAll">0</strong></div>
+    <div class="stat"><span>คำขอใหม่</span><strong id="statNew">0</strong></div>
+    <div class="stat"><span>กำลังดำเนินงาน</span><strong id="statProgress">0</strong></div>
+    <div class="stat"><span>ส่งมอบแล้ว</span><strong id="statDone">0</strong></div>
+  </div>
+  <section class="panel filters">
+    <input id="searchInput" placeholder="ค้นหาชื่อ เบอร์โทร รหัสงาน หรือรายละเอียด">
+    <select id="statusFilter"><option value="">ทุกสถานะ</option></select>
+    <select id="serviceFilter"><option value="">ทุกบริการ</option></select>
+    <button class="btn secondary" id="clearFilter">ล้างตัวกรอง</button>
+  </section>
+  <section class="panel table-wrap">
+    <table class="table"><thead><tr><th>รหัส / วันที่</th><th>ลูกค้า</th><th>บริการ</th><th>วันจัดงาน</th><th>สถานะ</th><th>ผู้รับผิดชอบ</th><th>รายละเอียด</th></tr></thead>
+      <tbody id="recordsBody"><tr><td colspan="7" class="empty">กำลังโหลดข้อมูล...</td></tr></tbody></table>
+  </section>
+  <p class="muted" id="recordCount" style="padding:8px 2px"></p>
+  <div class="note">ข้อมูลลูกค้าเป็นข้อมูลส่วนบุคคล ควรให้สิทธิ์เข้าถึงเฉพาะผู้ดูแลที่ได้รับอนุญาต และไม่เผยแพร่ Admin Key</div>
+</main>
+
+<div class="modal" id="detailModal">
+  <div class="dialog">
+    <button class="close" data-close>×</button><h2>รายละเอียดคำขอ / จัดการงาน</h2>
+    <div id="detailInfo" class="detail-grid"></div>
+    <div class="dialog-grid" style="margin-top:16px">
+      <label class="field">สถานะงาน<select id="editStatus"></select></label>
+      <label class="field">ผู้รับผิดชอบ<input id="editAssignee" placeholder="ชื่อผู้รับผิดชอบ"></label>
+      <label class="field">กำหนดส่งงาน<input id="editDueDate" type="date"></label>
+      <label class="field full">บันทึกภายใน / หมายเหตุ<textarea id="editNote" rows="3" placeholder="บันทึกการติดต่อ การประเมินราคา หรือสิ่งที่ต้องติดตาม"></textarea></label>
+    </div>
+    <div class="dialog-actions"><button class="btn secondary" data-close>ปิด</button><button class="btn" id="saveRecord">บันทึกการเปลี่ยนแปลง</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* API URL is entered on the login screen; Admin Key is held in memory only. */
+let API_URL="", ADMIN_KEY="", records=[], statuses=[], activeRecord=null;
+const $=id=>document.getElementById(id);
+function toast(message){$("toast").textContent=message;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3200)}
+function jsonp(url){
+  return new Promise((resolve,reject)=>{
+    const callback="knpCb_"+Date.now()+"_"+Math.floor(Math.random()*10000);
+    const script=document.createElement("script");
+    const timer=setTimeout(()=>{cleanup();reject(new Error("หมดเวลารอข้อมูล กรุณาตรวจสอบ URL และ Admin Key"))},15000);
+    function cleanup(){clearTimeout(timer);delete window[callback];script.remove()}
+    window[callback]=data=>{cleanup();resolve(data)};
+    script.onerror=()=>{cleanup();reject(new Error("เชื่อมต่อ API ไม่สำเร็จ"))};
+    script.src=url+(url.includes("?")?"&":"?")+"action=list&key="+encodeURIComponent(ADMIN_KEY)+"&callback="+callback+"&_="+Date.now();
+    document.body.appendChild(script);
+  });
+}
+// [SHOWCASE DEMO] Local mock store for KNP admin management without external GAS API
+const DEMO_ADMIN_STATUSES = ["คำขอใหม่","รับงานแล้ว","กำลังดำเนินงาน","รอส่งมอบ","ส่งมอบแล้ว","ยกเลิก"];
+let demoAdminRecords = [
+  { id:"KNP-6901", createdAt:"2026-12-10", service:"ถ่ายทอดสด Multi-Camera", name:"โรงเรียนส้มป่อยพิทยาคม", phone:"089-111-2233", eventDate:"2026-12-30", location:"หอประชุมส้มป่อยศรีนุสรณ์", budget:"12,000 บาท", detail:"ถ่ายทอดสดงานครบรอบ 50 ปี โรงเรียนส้มป่อยพิทยาคม พร้อมกราฟิกขึ้นจอ", status:"กำลังดำเนินงาน", assignedTo:"ครูณัฐพล", dueDate:"2026-12-29", adminNote:"ทดสอบสัญญาณ OBS และกล้อง 3 ตัว" },
+  { id:"KNP-6902", createdAt:"2026-12-12", service:"ผลิตวิดีโอประชาสัมพันธ์", name:"อบต.ส้มป่อย", phone:"081-445-6677", eventDate:"2027-01-10", location:"ต.ส้มป่อย อ.ราษีไศล", budget:"8,500 บาท", detail:"วิดีโอแนะนำชุมชนและแหล่งเรียนรู้ท้องถิ่นความยาว 5 นาที", status:"รับงานแล้ว", assignedTo:"ทีม KNP Media", dueDate:"2027-01-08", adminNote:"นัดถ่ายทำช่วงเช้า" },
+  { id:"KNP-6903", createdAt:"2026-12-14", service:"ออกแบบกราฟิก / ป้ายงาน", name:"ชมรมศิษย์เก่า SPK", phone:"086-778-9900", eventDate:"2026-12-28", location:"โรงเรียนส้มป่อยพิทยาคม", budget:"3,000 บาท", detail:"แบนเนอร์ประชาสัมพันธ์งานผ้าป่าและปกรายการแสดง", status:"ส่งมอบแล้ว", assignedTo:"ครูณัฐพล", dueDate:"2026-12-20", adminNote:"ส่งไฟล์ AI และ WebP แล้ว" },
+  { id:"KNP-6904", createdAt:"2026-12-16", service:"บันทึกภาพกิจกรรม", name:"สภานักเรียน SPK", phone:"092-334-5566", eventDate:"2027-01-15", location:"สนามกีฬาโรงเรียน", budget:"ตามตกลง", detail:"ภาพนิ่งและคลิปไฮไลท์การแข่งขันกีฬาสีประจำปี", status:"คำขอใหม่", assignedTo:"", dueDate:"", adminNote:"" }
+];
+
+async function loadRecords(){
+  // [SHOWCASE DEMO] Load in-memory demo records locally
+  records=demoAdminRecords.map(r=>({...r}));
+  statuses=[...DEMO_ADMIN_STATUSES];
+  fillFilters();render();
+}
+function fillFilters(){
+  $("statusFilter").innerHTML='<option value="">ทุกสถานะ</option>'+statuses.map(s=>`<option>${esc(s)}</option>`).join("");
+  const services=[...new Set(records.map(r=>r.service).filter(Boolean))];
+  $("serviceFilter").innerHTML='<option value="">ทุกบริการ</option>'+services.map(s=>`<option>${esc(s)}</option>`).join("");
+  $("editStatus").innerHTML=statuses.map(s=>`<option>${esc(s)}</option>`).join("");
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateText(v){if(!v)return "—";const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString("th-TH")}
+function render(){
+  $("statAll").textContent=records.length;
+  $("statNew").textContent=records.filter(r=>r.status==="คำขอใหม่").length;
+  $("statProgress").textContent=records.filter(r=>["รับงานแล้ว","กำลังดำเนินงาน","รอส่งมอบ"].includes(r.status)).length;
+  $("statDone").textContent=records.filter(r=>r.status==="ส่งมอบแล้ว").length;
+  const q=$("searchInput").value.toLowerCase(), st=$("statusFilter").value, sv=$("serviceFilter").value;
+  const filtered=records.filter(r=>(!st||r.status===st)&&(!sv||r.service===sv)&&
+    [r.id,r.name,r.phone,r.service,r.detail,r.location].join(" ").toLowerCase().includes(q));
+  $("recordCount").textContent=`แสดง ${filtered.length} จาก ${records.length} รายการ`;
+  if(!filtered.length){$("recordsBody").innerHTML='<tr><td colspan="7" class="empty">ยังไม่มีข้อมูล หรือไม่พบรายการที่ค้นหา</td></tr>';return}
+  $("recordsBody").innerHTML=filtered.map(r=>{
+    const cls=r.status==="ส่งมอบแล้ว"?"done":r.status==="ยกเลิก"?"cancel":r.status==="คำขอใหม่"?"new":"";
+    return `<tr><td><strong>${esc(r.id)}</strong><br><span class="muted">${dateText(r.createdAt)}</span></td>
+    <td><strong>${esc(r.name)}</strong><br>${esc(r.phone)}<br><span class="muted">${esc(r.location||"")}</span></td>
+    <td>${esc(r.service)}</td><td>${dateText(r.eventDate)}</td>
+    <td><span class="status ${cls}">${esc(r.status)}</span></td><td>${esc(r.assignedTo||"—")}</td>
+    <td><button class="detail-btn" data-record="${esc(r.id)}">ดู / จัดการ</button></td></tr>`;
+  }).join("");
+  document.querySelectorAll("[data-record]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.record)));
+}
+function openDetail(id){
+  activeRecord=records.find(r=>r.id===id);if(!activeRecord)return;
+  const r=activeRecord;
+  const fields=[["รหัสคำขอ",r.id],["วันที่รับคำขอ",dateText(r.createdAt)],["ชื่อลูกค้า",r.name],["โทรศัพท์",r.phone],
+    ["บริการ",r.service],["วันที่จัดงาน",dateText(r.eventDate)],["สถานที่",r.location],["งบประมาณ",r.budget],
+    ["รายละเอียด",r.detail],["หมายเหตุผู้ดูแล",r.adminNote]];
+  $("detailInfo").innerHTML=fields.map(([k,v])=>`<div class="detail-box"><small>${esc(k)}</small>${esc(v||"—")}</div>`).join("");
+  $("editStatus").value=r.status||"คำขอใหม่";$("editAssignee").value=r.assignedTo||"";
+  $("editDueDate").value=(r.dueDate||"").slice(0,10);$("editNote").value=r.adminNote||"";
+  $("detailModal").classList.add("open");
+}
+async function post(data){
+  // [SHOWCASE DEMO] Update in-memory demo records locally instead of fetching external GAS URL
+  if(data.action==="update"){
+    const target=demoAdminRecords.find(r=>r.id===data.id);
+    if(target){
+      target.status=data.status;
+      target.assignedTo=data.assignedTo;
+      target.dueDate=data.dueDate;
+      target.adminNote=data.adminNote;
+    }
+  }
+}
+$("loginBtn").addEventListener("click",async()=>{
+  API_URL=$("apiUrl").value.trim()||"demo://knp-admin";ADMIN_KEY=$("adminKey").value.trim()||"demo-key";
+  $("loginMessage").textContent="กำลังเข้าสู่โหมดตัวอย่าง...";
+  try{
+    await loadRecords();$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("topUser").textContent="ผู้ดูแล KNP LIVE (Demo)";}
+  catch(e){$("loginMessage").textContent=e.message;records=[]}
+});
+// [SHOWCASE DEMO] Auto-open demo dashboard on load so reviewers see data immediately
+loadRecords().then(()=>{$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("topUser").textContent="ผู้ดูแล KNP LIVE (Demo)";});
+$("refreshBtn").addEventListener("click",async()=>{try{await loadRecords();toast("รีเฟรชข้อมูลแล้ว")}catch(e){toast(e.message)}});
+$("logoutBtn").addEventListener("click",()=>{API_URL="";ADMIN_KEY="";records=[];$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");$("adminKey").value="";$("topUser").textContent="ระบบผู้ดูแล"});
+$("searchInput").addEventListener("input",render);$("statusFilter").addEventListener("change",render);$("serviceFilter").addEventListener("change",render);
+$("clearFilter").addEventListener("click",()=>{$("searchInput").value="";$("statusFilter").value="";$("serviceFilter").value="";render()});
+$("saveRecord").addEventListener("click",async()=>{
+  if(!activeRecord)return;
+  $("saveRecord").disabled=true;
+  try{
+    await post({action:"update",id:activeRecord.id,status:$("editStatus").value,assignedTo:$("editAssignee").value,
+      dueDate:$("editDueDate").value,adminNote:$("editNote").value});
+    $("detailModal").classList.remove("open");toast("ส่งคำสั่งบันทึกแล้ว กำลังอัปเดตข้อมูล");
+    setTimeout(async()=>{try{await loadRecords()}catch(e){toast("กรุณารีเฟรชเพื่อตรวจสอบสถานะ")}},1800);
+  }catch(e){toast("ส่งข้อมูลไม่สำเร็จ")}
+  finally{$("saveRecord").disabled=false}
+});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$("detailModal").classList.remove("open")));
+$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))$("detailModal").classList.remove("open")});
+$("exportBtn").addEventListener("click",()=>{
+  const cols=["id","createdAt","service","name","phone","eventDate","location","budget","detail","status","assignedTo","dueDate","adminNote"];
+  const csv=[cols.join(","),...records.map(r=>cols.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
+  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KNP_LIVE_Requests.csv";a.click();URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

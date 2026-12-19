@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a35">
+  <meta name="description" content="KNP LIVE STREAM สร้างสื่อออนไลน์ ถ่ายทอดสดกีฬา งานกิจกรรม ถ่ายภาพ วิดีโอ ตัดต่อ และสื่อสร้างสรรค์เพื่อการศึกษา">
+  <title>KNP LIVE STREAM | สร้างสื่อออนไลน์ สไตล์ครูณัฐพล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#071a35;--blue:#0756a5;--cyan:#20c7ef;--gold:#ffc928;--orange:#f47721;--ink:#13243a;--muted:#64748b;--paper:#f4f7fb;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Prompt',sans-serif;color:var(--ink);background:#fff;line-height:1.7}
+    a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
+    .topbar{background:#061329;color:#dce9fa;font-size:13px}.topbar .container{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:7px 0;flex-wrap:wrap}
+    .topbar a{color:#fff}.topbar a:hover{color:var(--gold)}
+    header{position:sticky;top:0;z-index:50;background:rgba(7,26,53,.96);backdrop-filter:blur(12px);box-shadow:0 5px 24px #00132c26}
+    .navwrap{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Kanit',sans-serif;font-weight:800;font-size:25px;letter-spacing:.3px}
+    .brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--orange));color:#071a35;font-size:22px;box-shadow:0 5px 18px #ffb51c55}
+    .brand small{display:block;font:500 10px 'Prompt',sans-serif;color:#b8cce4;letter-spacing:1.5px;line-height:1}
+    nav{display:flex;align-items:center;gap:25px;color:#eaf3ff;font-size:14px}
+    nav a{transition:.2s}nav a:hover{color:var(--gold)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border-radius:999px;background:linear-gradient(110deg,var(--gold),#ff9d24);color:#14223a;font-weight:700;box-shadow:0 7px 18px #f5a62335;transition:.2s;border:0;cursor:pointer}
+    .nav-admin{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid #8fb4d8;border-radius:999px;color:#eaf3ff;font-size:13px;font-weight:600;white-space:nowrap;transition:.2s}
+    .nav-admin:hover{background:#ffffff16;border-color:#ffd15a;color:#ffd15a}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .menu-btn{display:none;background:none;border:1px solid #ffffff55;color:white;border-radius:9px;padding:7px 11px;font-size:22px}
+    .hero{background:linear-gradient(125deg,#06152d 0%,#0b3d70 55%,#09213d 100%);padding:28px 0 70px;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+    .hero:before{width:420px;height:420px;background:#12bce522;top:-210px;right:-100px}.hero:after{width:350px;height:350px;background:#ffbd2520;bottom:-240px;left:-100px}
+    .banner-frame{position:relative;z-index:1;border:4px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 25px 70px #0008;background:#f8c43c}
+    .banner-frame img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+    .hero-copy{position:relative;z-index:1;text-align:center;color:white;padding:30px 15px 0}
+    .eyebrow{display:inline-block;color:var(--gold);font-weight:600;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+    h1,h2,h3{font-family:'Kanit',sans-serif;line-height:1.25;margin-top:0}
+    .hero h1{font-size:clamp(30px,5vw,52px);margin:8px 0 10px}.hero h1 span{color:var(--gold)}
+    .hero-copy p{color:#d7e6f8;max-width:740px;margin:0 auto 22px}
+    .btn.secondary{background:transparent;border:1px solid #ffffff8c;color:white;box-shadow:none}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    section{padding:78px 0}.section-head{text-align:center;max-width:760px;margin:0 auto 38px}.section-head h2{font-size:clamp(28px,4vw,39px);margin:8px 0 10px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
+    .tag{color:#0874b9;font-weight:700;font-size:13px;letter-spacing:1.4px}
+    .intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+    .intro-copy h2{font-size:36px;color:var(--navy);margin:8px 0 16px}.intro-copy p{color:var(--muted)}
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .feature{padding:13px 15px;background:#f3f8fd;border-radius:12px;font-weight:500}.feature b{color:#0876b9;margin-right:8px}
+    .intro-visual{min-height:330px;border-radius:24px;padding:28px;background:linear-gradient(145deg,#0a2b52,#0876b9);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .intro-visual:after{content:"KNP";position:absolute;font:800 145px 'Kanit';right:-8px;bottom:-46px;color:#ffffff12}
+    .visual-top{font-size:13px;color:#bfeaff;letter-spacing:2px}.visual-title{font:800 clamp(38px,5vw,58px) 'Kanit';line-height:1}.visual-title span{color:var(--gold)}.visual-bottom{font-size:14px;color:#d9edff;max-width:250px;z-index:1}
+    .services{background:var(--paper)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .service-card{background:#fff;border:1px solid #e7edf5;border-radius:18px;padding:26px 24px;box-shadow:0 8px 28px #0d2c5010;transition:.25s}
+    .service-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #0d2c5020}
+    .service-icon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:#e7f5ff;color:#0876b9;font-size:26px;margin-bottom:18px}
+    .service-card h3{font-size:21px;margin:0 0 8px;color:var(--navy)}.service-card p{font-size:14px;color:var(--muted);margin:0}
+    .service-link{display:inline-flex;margin-top:14px;color:#0876b9;font-size:14px;font-weight:700}.service-link:hover{color:#f47721;text-decoration:underline}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .work{min-height:220px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0b2d54,#0c8ac0);display:flex;align-items:end;padding:22px;color:#fff}
+    .work:nth-child(2){background:linear-gradient(135deg,#392d17,#ed9b1d)}.work:nth-child(3){background:linear-gradient(135deg,#173a35,#22a58a)}
+    .work:nth-child(4){background:linear-gradient(135deg,#281b4c,#7657c5)}.work:nth-child(5){background:linear-gradient(135deg,#17345a,#4587cb)}.work:nth-child(6){background:linear-gradient(135deg,#49202a,#d85c61)}
+    .work:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,#ffffff35,transparent 35%);opacity:.8}
+    .work-content{position:relative}.work .work-icon{font-size:32px}.work h3{font-size:20px;margin:4px 0}.work p{margin:0;color:#e2efff;font-size:13px}
+    .live{background:linear-gradient(130deg,#06172e,#0b3e70);color:white}
+    .live .section-head h2{color:white}.live .section-head p{color:#c2d6ed}
+    .live-panel{max-width:850px;margin:auto;border:1px solid #ffffff35;background:#ffffff0c;border-radius:22px;padding:34px;text-align:center}
+    .live-screen{aspect-ratio:16/9;background:linear-gradient(135deg,#0b2748,#061226);border:1px solid #ffffff30;border-radius:15px;display:grid;place-items:center;margin-bottom:22px}
+    .live-screen{position:relative;overflow:hidden}
+    .live-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px}
+
+    .play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:#ff2929;color:#fff;font-size:30px;box-shadow:0 0 0 12px #ff292922}
+    .live-panel h3{font-size:25px;margin:0 0 8px}.live-panel p{color:#c3d6ec;margin:0 0 20px}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+    .about-badge{background:linear-gradient(145deg,#ffcf3e,#f47a23);border-radius:22px;padding:34px;text-align:center;color:#17243a;box-shadow:0 16px 35px #d68b2730}
+    .about-badge strong{display:block;font:800 54px 'Kanit';line-height:1}.about-badge span{font-weight:700}
+    .about-copy h2{font-size:34px;color:var(--navy);margin:8px 0 14px}.about-copy p{color:var(--muted)}
+
+    /* ===== MIXED PORTFOLIO GALLERY ===== */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .portfolio-card{position:relative;display:block;width:100%;min-height:220px;padding:0;overflow:hidden;border:0;border-radius:18px;background:#071a35;text-align:left;cursor:pointer;isolation:isolate;box-shadow:0 8px 24px #09274718}
+    .portfolio-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+    .portfolio-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,29,0) 22%,rgba(3,14,29,.88) 100%);z-index:1}
+    .portfolio-card:hover img{transform:scale(1.07)}
+    .portfolio-card:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+    .portfolio-card-content{position:absolute;z-index:2;left:20px;right:18px;bottom:17px;color:#fff}
+    .portfolio-card-content h3{font-size:20px;margin:7px 0 3px;color:#fff}
+    .portfolio-card-content p{font-size:13px;margin:0;color:#e6f0fb}
+    .portfolio-kind{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#071a35c9;color:#fff;font-size:11px;font-weight:600;backdrop-filter:blur(6px)}
+    .portfolio-play{position:absolute;z-index:2;left:50%;top:43%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#ff2929;color:#fff;font-size:23px;box-shadow:0 0 0 10px #ff292933;transition:transform .2s}
+    .portfolio-card:hover .portfolio-play{transform:translate(-50%,-50%) scale(1.1)}
+    .portfolio-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px}
+    .portfolio-modal.is-open{display:flex}
+    .portfolio-modal-backdrop{position:absolute;inset:0;background:rgba(1,9,20,.88);backdrop-filter:blur(7px)}
+    .portfolio-modal-dialog{position:relative;z-index:1;width:min(100%,1000px);max-height:92vh;overflow:auto;background:#071a35;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 25px 80px #0009}
+    .portfolio-modal-close{position:absolute;z-index:5;right:12px;top:12px;width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#06152ddd;color:#fff;font-size:29px;line-height:1;cursor:pointer}
+    .portfolio-modal-media{width:100%;aspect-ratio:16/9;background:#020b17;display:grid;place-items:center}
+    .portfolio-modal-media img,.portfolio-modal-media iframe{display:block;width:100%;height:100%;object-fit:contain;border:0}
+    .portfolio-modal-caption{padding:17px 22px 20px;color:#fff}
+    .portfolio-modal-caption h3{margin:0 0 5px;font-size:22px}
+    .portfolio-modal-caption p{margin:0;color:#c7d8eb;font-size:14px}
+
+
+    /* Professional service cards */
+    .service-pro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .service-card-pro{background:#fff;border:1px solid #e3ebf4;border-radius:20px;overflow:hidden;box-shadow:0 9px 30px #102d4c0c;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+    .service-card-pro:hover{transform:translateY(-6px);box-shadow:0 18px 42px #102d4c1a}
+    .service-card-visual{height:185px;position:relative;overflow:hidden;background:#0b2b4c}
+    .service-card-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06172c00 35%,#06172c99 100%)}
+    .service-card-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+    .service-card-pro:hover .service-card-visual img{transform:scale(1.06)}
+    .service-card-icon{position:absolute;z-index:1;left:16px;bottom:15px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#ffffffed;font-size:25px;box-shadow:0 5px 18px #0002}
+    .service-number{position:absolute;z-index:1;right:16px;top:14px;color:#fff;font:700 13px 'Kanit';background:#06172c99;border:1px solid #ffffff55;padding:5px 10px;border-radius:99px}
+    .service-card-body{padding:21px;display:flex;flex-direction:column;flex:1}
+    .service-card-body h3{font-size:20px;color:var(--navy);margin:0 0 8px}
+    .service-card-body p{font-size:13.5px;line-height:1.75;color:var(--muted);margin:0;min-height:70px}
+    .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 18px}
+    .service-tag{font-size:10.5px;font-weight:600;color:#245477;background:#edf5fc;border:1px solid #e1edf7;border-radius:99px;padding:4px 9px}
+    .service-card-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+    .service-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:39px;padding:9px 12px;border-radius:10px;font:600 12px 'Prompt',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+    .service-action:hover{transform:translateY(-2px)}
+    .service-action-primary{background:linear-gradient(110deg,var(--gold),#ff9d24);color:#15243a;border:1px solid transparent}
+    .service-action-outline{background:#fff;color:#075c98;border:1px solid #cfe0ef}
+    .service-action-outline:hover{background:#f0f7fd}
+    .service-cta-band{margin-top:30px;padding:25px 28px;border-radius:18px;background:linear-gradient(115deg,#082344,#0c568b);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 14px 35px #0a31531f}
+    .service-cta-kicker{font-size:11px;letter-spacing:1.8px;color:#ffd15a;font-weight:700}
+    .service-cta-band h3{font-size:23px;margin:5px 0;color:#fff}
+    .service-cta-band p{font-size:13px;color:#d2e5f7;margin:0}
+    .service-cta-button{white-space:nowrap;padding:13px 18px}
+    /* Quotation modal */
+    .quote-modal{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:18px}
+    .quote-modal.is-open{display:flex}
+    .quote-backdrop{position:absolute;inset:0;background:#020b18c9;backdrop-filter:blur(6px)}
+    .quote-dialog{position:relative;z-index:1;width:min(100%,720px);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 28px 90px #0007}
+    .quote-close{position:absolute;right:15px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#edf3f8;color:#17324d;font-size:27px;cursor:pointer}
+    .quote-heading h2{font-size:29px;color:var(--navy);margin:5px 0}
+    .quote-heading p{font-size:13px;color:var(--muted);margin:0 35px 20px 0}
+    .quote-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .quote-form-grid label{display:flex;flex-direction:column;gap:6px;color:#18334e;font-size:12px;font-weight:600}
+    .quote-form-grid input,.quote-form-grid select,.quote-form-grid textarea{width:100%;border:1px solid #d9e4ef;border-radius:10px;padding:11px 12px;font:400 13px 'Prompt',sans-serif;color:#17324d;background:#fbfdff;outline:none}
+    .quote-form-grid input:focus,.quote-form-grid select:focus,.quote-form-grid textarea:focus{border-color:#1682c4;box-shadow:0 0 0 3px #1682c41c}
+    .quote-full{grid-column:1/-1}.quote-form-grid textarea{resize:vertical}
+    .quote-notice{margin-top:16px;border-radius:10px;background:#eef6fc;color:#315574;padding:11px 13px;font-size:12px}
+    .quote-notice.success{background:#eaf8ef;color:#176238}
+    .quote-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .quote-footnote{font-size:11px;color:#7b8b9b;line-height:1.6;margin:13px 0 0}
+
+
+    /* ===== KNP LIVE PUBLIC JOB QUEUE ===== */
+    .job-queue{background:linear-gradient(180deg,#f5f8fc 0%,#eef4fa 100%)}
+    .queue-panel{max-width:920px;margin:0 auto;background:#fff;border:1px solid #e1eaf3;border-radius:22px;padding:26px;box-shadow:0 14px 38px #09274712}
+    .queue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .queue-toolbar strong{display:block;color:var(--navy);font:600 18px 'Kanit',sans-serif}
+    .queue-updated{font-size:12px;color:var(--muted);margin-top:2px}
+    .queue-refresh{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid #cfe0ef;border-radius:11px;background:#f5faff;color:#075c98;font:600 13px 'Prompt',sans-serif;cursor:pointer;transition:.2s}
+    .queue-refresh:hover{background:#eaf5ff;border-color:#8dbde0;transform:translateY(-1px)}
+    .queue-refresh:disabled{opacity:.65;cursor:wait;transform:none}
+    .queue-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .queue-row{min-width:0;display:flex;flex-direction:column;gap:12px;padding:17px;border:1px solid #e5edf5;border-radius:15px;background:linear-gradient(145deg,#fff,#f9fbfe);box-shadow:0 5px 16px #0b31500a}
+    .queue-id{font:600 13px/1.6 'Prompt',sans-serif;color:#18334e;overflow-wrap:anywhere}
+    .queue-status{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;background:#edf2f7;color:#42566b}
+    .queue-status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+    .queue-status.s-contact{background:#e8f3ff;color:#1766a6}
+    .queue-status.s-quote{background:#fff5d9;color:#966400}
+    .queue-status.s-confirm{background:#e9f8ef;color:#187341}
+    .queue-status.s-work{background:#eaf0ff;color:#435fc0}
+    .queue-status.s-delivered{background:#e5f8f5;color:#087d70}
+    .queue-status.s-closed{background:#edf1f5;color:#586777}
+    .queue-status.s-cancel{background:#fff0f0;color:#b83232}
+    .queue-state{grid-column:1/-1;padding:25px 18px;text-align:center;border:1px dashed #d5e1ed;border-radius:14px;background:#f9fbfd;color:#63768a;font-size:14px}
+    .queue-state.queue-error{background:#fff7f5;border-color:#f0c9c1;color:#a33c2c}
+    .queue-privacy{margin:17px 0 0;color:#74869a;text-align:center;font-size:12px}
+    .queue-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 18px}
+    .queue-stat{padding:14px 15px;border:1px solid #e5edf5;border-radius:14px;background:#f8fbff}
+    .queue-stat strong{display:block;color:#102b49;font:700 25px/1.2 'Kanit',sans-serif}
+    .queue-stat span{display:block;margin-top:4px;color:#71849a;font-size:12px}
+    .queue-filters{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+    .queue-filters label{font-size:12px;color:#60758b;font-weight:600}
+    .queue-filter{min-width:190px;border:1px solid #d8e4ef;border-radius:10px;padding:9px 12px;background:#fff;color:#17324d;font:400 13px 'Prompt',sans-serif}
+    .queue-auto{font-size:11px;color:#8292a4;margin-left:auto}
+    @media(max-width:650px){
+      .queue-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .queue-filters{align-items:stretch;flex-direction:column}
+      .queue-filter{width:100%}
+      .queue-auto{margin-left:0}
+    }
+    @media(max-width:650px){
+      .queue-panel{padding:17px;border-radius:16px}
+      .queue-toolbar{align-items:flex-start;flex-direction:column}
+      .queue-refresh{width:100%}
+      .queue-list{grid-template-columns:1fr}
+      .queue-id{font-size:12px}
+    }
+
+    .contact{background:var(--paper)}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .contact-item{background:white;border:1px solid #e6edf5;border-radius:16px;padding:22px;text-align:center}
+    .contact-item .service-icon{margin:0 auto 12px}.contact-item h3{font-size:18px;margin:0 0 4px}.contact-item p{margin:0;color:var(--muted);font-size:14px}
+    .contact-item a{color:#0876b9;font-weight:600}
+    footer{background:#041126;color:#b9cbe0;padding:28px 0;font-size:13px}
+    footer .container{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+    footer strong{color:#fff;font-family:'Kanit';font-size:19px}
+    .backtop{position:fixed;right:18px;bottom:18px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17243a;font-size:21px;box-shadow:0 6px 20px #0003;z-index:30}
+    @media(max-width:850px){nav{gap:14px}.intro-grid,.about-grid{grid-template-columns:1fr}.cards,.portfolio-grid{grid-template-columns:repeat(2,1fr)}.banner-frame img{max-height:none}}
+    @media(max-width:650px){
+      .topbar .container{justify-content:center;text-align:center}.navwrap{min-height:65px}.menu-btn{display:block}
+      nav{display:none;position:absolute;top:65px;left:0;right:0;background:#071a35;padding:18px 5%;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #ffffff20}
+      nav.open{display:flex}nav a{padding:10px 4px;border-bottom:1px solid #ffffff12}.nav-cta{margin-top:12px}
+      .hero{padding:16px 0 45px}.banner-frame{border-width:2px;border-radius:12px}.hero-copy{padding-top:24px}
+      section{padding:58px 0}.cards,.portfolio-grid,.contact-grid{grid-template-columns:1fr}
+      .portfolio-modal{padding:10px}.portfolio-modal-dialog{border-radius:12px}.feature-list{grid-template-columns:1fr 1fr}
+      .live-panel{padding:18px}.intro-copy h2,.about-copy h2{font-size:29px}
+      .service-pro-grid{grid-template-columns:1fr}.service-card-visual{height:205px}
+      .service-card-body p{min-height:0}.service-cta-band{align-items:flex-start;flex-direction:column;padding:22px}
+      .quote-modal{padding:8px}.quote-dialog{padding:22px 17px;border-radius:15px}
+      .quote-form-grid{grid-template-columns:1fr}.quote-full{grid-column:auto}
+      .quote-actions .service-action{flex:1}
+    }
+      .quote-consent { display:flex; align-items:flex-start; gap:10px; margin:12px 0; font-size:14px; line-height:1.55; color:inherit; }
+    .quote-consent input { width:auto; min-width:16px; margin-top:3px; }
+
+/* ===== KNP LIVE VISITOR STATISTICS WIDGET ===== */
+.visitor-widget{position:fixed;left:18px;bottom:18px;z-index:80;font-family:'Prompt',sans-serif}
+.visitor-toggle{display:flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #ffffff45;border-radius:999px;background:linear-gradient(120deg,#09294c,#075b91);color:#fff;box-shadow:0 8px 26px #00152c45;cursor:pointer;transition:.2s}
+.visitor-toggle:hover{transform:translateY(-3px);box-shadow:0 12px 30px #00152c55}
+.visitor-toggle-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--orange));color:#10233c;font-size:17px}
+.visitor-toggle-label{font-size:11px;color:#c7dced;line-height:1.2;text-align:left}
+.visitor-toggle-number{display:block;font:700 17px 'Kanit',sans-serif;color:#ffd15a;letter-spacing:.5px}
+.visitor-panel{position:absolute;left:0;bottom:58px;width:min(360px,calc(100vw - 36px));padding:18px;border:1px solid #d9e6f2;border-radius:18px;background:#fff;color:#142b45;box-shadow:0 18px 55px #061a3340;display:none}
+.visitor-panel.is-open{display:block;animation:visitorIn .2s ease-out}
+@keyframes visitorIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.visitor-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}
+.visitor-panel-head h3{font:600 19px 'Kanit',sans-serif;color:#0a2a4c;margin:0}
+.visitor-panel-close{width:30px;height:30px;border:0;border-radius:50%;background:#edf3f8;color:#24415d;font-size:20px;cursor:pointer}
+.visitor-panel-sub{font-size:11px;color:#71849a;margin-bottom:14px}
+.visitor-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.visitor-stat{padding:12px;border:1px solid #e2ebf4;border-radius:12px;background:#f7faff}
+.visitor-stat strong{display:block;font:700 25px/1.2 'Kanit',sans-serif;color:#0a3a66}
+.visitor-stat span{display:block;margin-top:4px;font-size:11px;color:#71849a}
+.visitor-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b56b;margin-right:5px;box-shadow:0 0 0 4px #20b56b1c}
+.visitor-panel-foot{margin-top:12px;padding-top:10px;border-top:1px solid #edf1f5;font-size:10px;color:#8191a3;line-height:1.5}
+.visitor-refresh{border:0;background:none;color:#0876b9;font:600 11px 'Prompt',sans-serif;cursor:pointer;padding:4px}
+@media(max-width:650px){.visitor-widget{left:10px;bottom:10px}.visitor-toggle{padding:8px 11px}.visitor-toggle-icon{width:29px;height:29px}.visitor-panel{bottom:54px}}
+
+</style>
+</head>
+<body>
+  <div class="topbar"><div class="container">
+    <span>🎬 สร้างสื่อออนไลน์ • สไตล์ครูณัฐพล • สื่อสร้างสรรค์สำหรับการศึกษา</span>
+    <span>☎ <a href="tel:0894280492">089-428-0492</a>　|　▶ <a href="https://www.youtube.com/@knutmedia" target="_blank" rel="noopener">YouTube: @knutmedia</a></span>
+  </div></div>
+
+  <header>
+    <div class="container navwrap">
+      <a class="brand" href="#home"><span class="brand-mark">▶</span><span>KNP LIVE<small>STREAM • CREATE • EDUCATION</small></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="#home">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#services">บริการ</a><a href="#portfolio">ผลงาน</a><a href="#live">ถ่ายทอดสด</a><a href="#job-queue">คิวรับงาน</a><a href="#contact">ติดต่อ</a>
+        <!-- [SHOWCASE DEMO] Link admin button to local demo admin.html -->
+        <a class="nav-admin" href="./admin.html" aria-label="เข้าสู่ระบบผู้ดูแล KNP LIVE">⚙ ผู้ดูแลระบบ</a>
+        <a class="nav-cta" href="tel:0894280492">ติดต่อจ้างงาน</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="banner-frame"><img src="assets/knp-live-banner.png" alt="KNP LIVE STREAM - ครูณัฐพลสร้างสื่อ"></div>
+        <div class="hero-copy">
+          <span class="eyebrow">KNP LIVE STREAM • CREATIVE MEDIA</span>
+          <h1>สร้างสื่อให้โดดเด่น <span>ถ่ายทอดสดให้ประทับใจ</span></h1>
+          <p>บริการผลิตสื่อออนไลน์ งานถ่ายทอดสด ภาพถ่าย วิดีโอ และกราฟิก เพื่อการประชาสัมพันธ์และการศึกษา ด้วยความคิดสร้างสรรค์และเทคโนโลยี</p>
+          <div class="actions"><a class="btn" href="#services">สำรวจบริการของเรา ↓</a><a class="btn secondary" href="https://www.youtube.com/@knutmedia" target="_blank" rel="noopener">▶ ชมช่อง YouTube</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container intro-grid">
+        <div class="intro-copy"><span class="tag">WELCOME TO KNP LIVE</span><h2>เปลี่ยนทุกเรื่องราว<br>ให้เป็นสื่อที่น่าจดจำ</h2>
+          <p>KNP LIVE STREAM พื้นที่สร้างสรรค์งานสื่อดิจิทัล ตั้งแต่การวางแผน ถ่ายทำ ผลิตกราฟิก ตัดต่อวิดีโอ ไปจนถึงการถ่ายทอดสด เพื่อบอกเล่าเรื่องราวของโรงเรียน ชุมชน และกิจกรรมต่าง ๆ ให้เข้าถึงผู้ชมได้อย่างมีคุณภาพ</p>
+          <div class="feature-list"><div class="feature"><b>✓</b> ภาพและเสียงคุณภาพ</div><div class="feature"><b>✓</b> ถ่ายทอดแบบมืออาชีพ</div><div class="feature"><b>✓</b> สื่อสร้างสรรค์ทันสมัย</div><div class="feature"><b>✓</b> เข้าใจงานการศึกษา</div></div>
+        </div>
+        <div class="intro-visual"><div class="visual-top">CREATIVE MEDIA STUDIO</div><div class="visual-title">KNP<br><span>LIVE STREAM</span></div><div class="visual-bottom">คิดสร้างสรรค์ • ลงมือผลิต • สื่อสารอย่างมีคุณภาพ</div></div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head"><span class="tag">WHAT WE DO</span><h2>บริการของ KNP LIVE</h2>
+          <p>ครบทุกงานสื่อ ตั้งแต่การวางแผน ผลิต ไปจนถึงการเผยแพร่ พร้อมผลงานตัวอย่างให้เลือกชม</p></div>
+        <div class="service-pro-grid">
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/BN-H_ToaXsI/hqdefault.jpg" data-portfolio-index="0" alt="ถ่ายทอดสด (Live Streaming)" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">📡</span><span class="service-number">01</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ถ่ายทอดสด (Live Streaming)</h3><p>ถ่ายทอดสดกีฬา งานพิธีการ งานประชุม และกิจกรรมสำคัญ พร้อมระบบภาพและเสียงที่เป็นมืออาชีพ</p>
+              <div class="service-tags"><span class="service-tag">Multi Camera</span><span class="service-tag">OBS Studio</span><span class="service-tag">Facebook / YouTube</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="0">ดูตัวอย่างถ่ายทอดสด ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ถ่ายทอดสด (Live Streaming)">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/7Y8pgADACg0/hqdefault.jpg" data-portfolio-index="2" alt="ถ่ายทำวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">🎥</span><span class="service-number">02</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ถ่ายทำวิดีโอ</h3><p>ผลิตวิดีโอประชาสัมพันธ์ สปอตแนะนำองค์กร สารคดีสั้น และเรื่องราวของโรงเรียนหรือชุมชน</p>
+              <div class="service-tags"><span class="service-tag">วางแผนถ่ายทำ</span><span class="service-tag">วิดีโอประชาสัมพันธ์</span><span class="service-tag">Storytelling</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="2">ชมวิดีโอตัวอย่าง ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ถ่ายทำวิดีโอ">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/337eGFpePRI/hqdefault.jpg" data-portfolio-index="1" alt="ถ่ายภาพกิจกรรม" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">📸</span><span class="service-number">03</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ถ่ายภาพกิจกรรม</h3><p>บันทึกภาพงานพิธีการ กิจกรรมการเรียนรู้ กีฬา และภาพประชาสัมพันธ์ เก็บทุกช่วงเวลาสำคัญ</p>
+              <div class="service-tags"><span class="service-tag">ภาพกิจกรรม</span><span class="service-tag">งานพิธีการ</span><span class="service-tag">กีฬาและชุมชน</span></div>
+              <div class="service-card-actions"><a class="service-action service-action-outline" href="https://drive.google.com/drive/folders/1J4w_wEJ4BieJvjKmisa6uS3v1xBPd_xi?usp=sharing" target="_blank" rel="noopener">ดูอัลบั้มภาพทั้งหมด ↗</a>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ถ่ายภาพกิจกรรม">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/7Y8pgADACg0/hqdefault.jpg" data-portfolio-index="2" alt="ตัดต่อและผลิตวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">✂️</span><span class="service-number">04</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ตัดต่อและผลิตวิดีโอ</h3><p>ตัดต่อคลิปไฮไลต์ สปอตประชาสัมพันธ์ ใส่เสียง ดนตรี คำบรรยาย และกราฟิกประกอบ</p>
+              <div class="service-tags"><span class="service-tag">Video Editing</span><span class="service-tag">Motion Graphics</span><span class="service-tag">Highlight</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="2">ดูตัวอย่างงานตัดต่อ ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ตัดต่อและผลิตวิดีโอ">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/9oQ9KZlzr80/hqdefault.jpg" data-portfolio-index="3" alt="ออกแบบกราฟิก" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">🎨</span><span class="service-number">05</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ออกแบบกราฟิก</h3><p>ออกแบบโปสเตอร์ โลโก้ ปกไลฟ์ อินโฟกราฟิก และสื่อประชาสัมพันธ์ให้ตรงกับภาพลักษณ์องค์กร</p>
+              <div class="service-tags"><span class="service-tag">Poster</span><span class="service-tag">Logo</span><span class="service-tag">Infographic</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="3">ดูผลงานออกแบบ ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ออกแบบกราฟิก">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/WBkbWjvrpmE/hqdefault.jpg" data-portfolio-index="4" alt="สื่อสร้างสรรค์เพื่อการศึกษา" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">💡</span><span class="service-number">06</span>
+            </div>
+            <div class="service-card-body">
+              <h3>สื่อสร้างสรรค์เพื่อการศึกษา</h3><p>พัฒนาสื่อการเรียนรู้ สื่อเทคโนโลยี และผลงานสร้างสรรค์เพื่อส่งเสริมการเรียนรู้</p>
+              <div class="service-tags"><span class="service-tag">Learning Media</span><span class="service-tag">AI + Education</span><span class="service-tag">Digital</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="4">ดูตัวอย่างสื่อ ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="สื่อสร้างสรรค์เพื่อการศึกษา">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article></div>
+        <div class="service-cta-band">
+          <div><span class="service-cta-kicker">HAVE A PROJECT IN MIND?</span>
+            <h3>มีงานที่อยากให้ KNP LIVE ช่วยดูแลไหม?</h3>
+            <p>เล่ารายละเอียดเบื้องต้นให้เราทราบ เพื่อประเมินรูปแบบงานและค่าใช้จ่าย</p></div>
+          <button class="service-action service-action-primary service-cta-button" type="button" data-quote-service="">เริ่มขอใบเสนอราคา →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">OUR PORTFOLIO</span>
+          <h2>ผลงานและโปรเจกต์</h2>
+          <p>รวมวิดีโอผลงาน KNP LIVE ทั้ง 6 หมวด คลิกที่ภาพปกเพื่อรับชมวิดีโอ</p>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid" aria-label="แกลเลอรีผลงาน KNP LIVE"></div>
+      </div>
+    </section>
+
+    <!-- หน้าต่าง Lightbox สำหรับแสดงภาพหรือเล่นวิดีโอ -->
+    <div class="portfolio-modal" id="portfolioModal" aria-hidden="true">
+      <div class="portfolio-modal-backdrop" data-close-modal></div>
+      <div class="portfolio-modal-dialog" role="dialog" aria-modal="true" aria-label="แสดงผลงาน">
+        <button class="portfolio-modal-close" type="button" aria-label="ปิดหน้าต่าง" data-close-modal>×</button>
+        <div class="portfolio-modal-media" id="portfolioModalMedia"></div>
+        <div class="portfolio-modal-caption">
+          <h3 id="portfolioModalTitle"></h3>
+          <p id="portfolioModalDescription"></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="live" id="live">
+      <div class="container"><div class="section-head"><span class="tag">WATCH • SHARE • EXPERIENCE</span><h2>รับชมการถ่ายทอดสด</h2><p>ติดตามรายการถ่ายทอดสดและวิดีโอผลงานผ่านช่อง KNP LIVE</p></div>
+        <div class="live-panel"><div class="live-screen">
+            <iframe
+              src="https://www.youtube.com/embed/QPngjb_xbq4?si=OiagBa7nmfRImLoh"
+              title="KNP LIVE STREAM - YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div><h3>KNP LIVE STREAM</h3><p>รับชมวิดีโอและรายการถ่ายทอดสดได้ที่ช่อง YouTube ของเรา</p><a class="btn" href="https://www.youtube.com/@knutmedia" target="_blank" rel="noopener">เข้าสู่ช่อง YouTube</a></div>
+      </div>
+    </section>
+
+    <section class="job-queue" id="job-queue">
+      <div class="container">
+        <div class="section-head"><span class="tag">KNP LIVE JOB QUEUE</span><h2>คิวรับงานและสถานะงาน</h2><p>ติดตามสถานะคำขอใช้บริการของ KNP LIVE ด้วยเลขที่คิว</p></div>
+        <div class="queue-panel">
+          <div class="queue-toolbar"><div><strong>ภาพรวมคิวรับงาน</strong><div class="queue-updated" id="queueUpdated">กำลังเชื่อมต่อข้อมูล…</div></div><button type="button" class="queue-refresh" id="queueRefresh">↻ รีเฟรชคิวงาน</button></div>
+          <div class="queue-stats" aria-label="สรุปจำนวนคิวรับงาน">
+            <div class="queue-stat"><strong id="queueTotal">—</strong><span>คิวทั้งหมด</span></div>
+            <div class="queue-stat"><strong id="queueNew">—</strong><span>คำขอใหม่</span></div>
+            <div class="queue-stat"><strong id="queueActive">—</strong><span>กำลังดำเนินการ</span></div>
+            <div class="queue-stat"><strong id="queueDone">—</strong><span>ส่งมอบ / ปิดงาน</span></div>
+          </div>
+          <div class="queue-filters">
+            <label for="queueStatusFilter">กรองตามสถานะ</label>
+            <select class="queue-filter" id="queueStatusFilter">
+              <option value="">ทุกสถานะ</option>
+              <option>คำขอใหม่</option><option>ติดต่อแล้ว</option><option>เสนอราคาแล้ว</option>
+              <option>ยืนยันงาน</option><option>กำลังดำเนินงาน</option><option>ส่งมอบงาน</option>
+              <option>ปิดงาน</option><option>ยกเลิก</option>
+            </select>
+            <span class="queue-auto">ระบบอัปเดตอัตโนมัติทุก 90 วินาที</span>
+          </div>
+          <div class="queue-list" id="publicQueueList" aria-live="polite"><div class="queue-state">กำลังโหลดรายการคิวรับงาน…</div></div>
+          <p class="queue-privacy">แสดงเฉพาะเลขที่คิวและสถานะงาน โดยไม่เปิดเผยข้อมูลส่วนบุคคลของผู้ติดต่อ</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container about-grid"><div class="about-badge"><strong>KNP</strong><span>LIVE STREAM</span><p>CREATE • SHARE • INSPIRE</p></div>
+        <div class="about-copy"><span class="tag">OUR PHILOSOPHY</span><h2>สื่อสร้างสรรค์ เพื่อการเรียนรู้และชุมชน</h2><p>เราเชื่อว่าสื่อที่ดีไม่ใช่เพียงภาพที่สวยงาม แต่ต้องสามารถถ่ายทอดเรื่องราว สร้างแรงบันดาลใจ และเชื่อมโยงผู้คนเข้าด้วยกัน KNP LIVE จึงมุ่งมั่นพัฒนางานสื่อให้มีคุณภาพ ใช้เทคโนโลยีอย่างสร้างสรรค์ และสนับสนุนการศึกษา</p></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container"><div class="section-head"><span class="tag">GET IN TOUCH</span><h2>ติดต่อ KNP LIVE</h2><p>สอบถามรายละเอียดบริการ งานถ่ายทอดสด และงานผลิตสื่อ</p></div>
+        <div class="contact-grid">
+          <div class="contact-item"><div class="service-icon">☎</div><h3>โทรศัพท์</h3><p><a href="tel:0894280492">089-428-0492</a></p></div>
+          <div class="contact-item"><div class="service-icon">▶</div><h3>YouTube</h3><p><a href="https://www.youtube.com/@knutmedia" target="_blank" rel="noopener">@knutmedia</a></p></div>
+          <div class="contact-item"><div class="service-icon">✉</div><h3>ติดต่อสอบถาม</h3><p>โทรหรือส่งข้อความผ่านช่องทางที่ระบุ</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div><strong>KNP LIVE STREAM</strong><br>สร้างสื่อออนไลน์ สไตล์ครูณัฐพล</div><div>© <span id="year"></span> KNP LIVE STREAM. All rights reserved.</div></div></footer>
+  <a class="backtop" href="#home" aria-label="กลับขึ้นด้านบน">↑</a>
+  <!-- KNP LIVE Visitor Statistics -->
+  <div class="visitor-widget" id="visitorWidget">
+    <button class="visitor-toggle" id="visitorToggle" type="button" aria-expanded="false" aria-controls="visitorPanel">
+      <span class="visitor-toggle-icon" aria-hidden="true">▥</span>
+      <span class="visitor-toggle-label">สถิติผู้เข้าชมเว็บไซต์<span class="visitor-toggle-number" id="visitorTotalMini">กำลังโหลด…</span></span>
+    </button>
+    <section class="visitor-panel" id="visitorPanel" aria-label="สถิติผู้เข้าชมเว็บไซต์" aria-hidden="true">
+      <div class="visitor-panel-head"><h3>สถิติผู้เข้าชม KNP LIVE</h3><button class="visitor-panel-close" id="visitorClose" type="button" aria-label="ปิด">×</button></div>
+      <div class="visitor-panel-sub"><span class="visitor-live-dot"></span>ข้อมูลจากระบบนับสถิติของเว็บไซต์ <button class="visitor-refresh" id="visitorRefresh" type="button">↻ รีเฟรช</button></div>
+      <div class="visitor-stat-grid">
+        <div class="visitor-stat"><strong id="visitorAll">—</strong><span>การเข้าชมทั้งหมด</span></div>
+        <div class="visitor-stat"><strong id="visitorUnique">—</strong><span>ผู้เข้าชมไม่ซ้ำ</span></div>
+        <div class="visitor-stat"><strong id="visitorToday">—</strong><span>เข้าชมวันนี้</span></div>
+        <div class="visitor-stat"><strong id="visitorMonth">—</strong><span>เข้าชมเดือนนี้</span></div>
+      </div>
+      <div class="visitor-panel-foot" id="visitorUpdated">กำลังเชื่อมต่อข้อมูล…<br>นับจากวันที่เปิดใช้ระบบสถิติ</div>
+    </section>
+  </div>
+
+      <div class="quote-modal" id="quoteModal" aria-hidden="true">
+      <div class="quote-backdrop" data-close-quote></div>
+      <div class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+        <button class="quote-close" type="button" aria-label="ปิด" data-close-quote>×</button>
+        <div class="quote-heading"><span class="tag">LET'S WORK TOGETHER</span>
+          <h2 id="quoteTitle">ขอใบเสนอราคา</h2>
+          <p>กรอกข้อมูลเบื้องต้นเพื่อส่งคำขอใช้บริการไปยัง KNP LIVE</p></div>
+        <form id="quoteForm">
+          <div class="quote-form-grid">
+            <label>บริการที่สนใจ<select id="quoteService" required>
+              <option value="">เลือกบริการ</option>
+              <option>ถ่ายทอดสด (Live Streaming)</option><option>ถ่ายทำวิดีโอ</option>
+              <option>ถ่ายภาพกิจกรรม</option><option>ตัดต่อและผลิตวิดีโอ</option>
+              <option>ออกแบบกราฟิก</option><option>สื่อสร้างสรรค์เพื่อการศึกษา</option>
+            </select></label>
+            <label>ชื่อผู้ติดต่อ / หน่วยงาน<input id="quoteName" required placeholder="ระบุชื่อหรือหน่วยงาน"></label>
+            <label>เบอร์โทรศัพท์<input id="quotePhone" type="tel" required placeholder="เช่น 08X-XXX-XXXX"></label>
+            <label>LINE ID (ถ้ามี)<input id="quoteLineId" placeholder="ระบุ LINE ID สำหรับติดต่อกลับ"></label>
+            <label>วันที่ต้องการใช้บริการ<input id="quoteDate" type="date"></label>
+            <label>สถานที่จัดงาน<input id="quoteLocation" placeholder="อำเภอ / จังหวัด / สถานที่"></label>
+            <label>งบประมาณโดยประมาณ<select id="quoteBudget">
+              <option>ยังไม่กำหนด</option><option>ต่ำกว่า 3,000 บาท</option>
+              <option>3,000–5,000 บาท</option><option>5,001–10,000 บาท</option>
+              <option>10,001–20,000 บาท</option><option>มากกว่า 20,000 บาท</option>
+            </select></label>
+            <label class="quote-full">รายละเอียดงาน<textarea id="quoteDetail" rows="4" placeholder="ระบุรูปแบบงาน จำนวนชั่วโมง จำนวนกล้อง หรือรายละเอียดที่ต้องการ"></textarea></label>
+          </div>
+          <label class="quote-honeypot" aria-hidden="true">Leave this field empty<input id="quoteWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="quote-consent"><input id="quoteConsent" type="checkbox" required> ข้าพเจ้ายินยอมให้ KNP LIVE ใช้ข้อมูลนี้เพื่อติดต่อกลับและประเมินการให้บริการ</label>
+          <div class="quote-notice" id="quoteNotice" role="status">กรุณากรอกข้อมูลให้ครบถ้วนก่อนส่งคำขอ ระบบจะส่งข้อมูลไปยัง KNP LIVE</div>
+          <div class="quote-actions"><button class="service-action service-action-primary" type="submit">ส่งคำขอใช้บริการ</button>
+            <a class="service-action service-action-outline" href="tel:0894280492">โทร 089-428-0492</a></div>
+          <p class="quote-footnote">ข้อมูลที่ส่งจะถูกนำไปใช้เพื่อติดต่อกลับและประเมินงาน หากต้องการยืนยันการรับคำขอ โปรดติดต่อ 089-428-0492</p>
+        </form>
+      </div>
+    </div>
+
+<script>
+    const menuBtn=document.getElementById('menuBtn');
+    const nav=document.getElementById('mainNav');
+    menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+
+    // ===== MIXED PORTFOLIO DATA =====
+    // เปลี่ยน poster เป็นไฟล์ภาพจริงในโฟลเดอร์ assets ได้
+    // type: "image" = เปิดภาพใน Lightbox, type: "video" = เล่น YouTube ใน Lightbox
+    const portfolioItems = [
+      {"type": "video", "title": "ถ่ายทอดสดกีฬา", "description": "การแข่งขันฟุตบอลและกิจกรรมกีฬา", "videoId": "VVlvrCmYXik"},
+      {"type": "video", "title": "งานกิจกรรมและพิธีการ", "description": "ภาพบรรยากาศและไฮไลต์กิจกรรม", "videoId": "337eGFpePRI"},
+      {"type": "video", "title": "วิดีโอประชาสัมพันธ์", "description": "สปอตแนะนำและเรื่องราวชุมชน", "videoId": "2t3fvC4Cf9c"},
+      {"type": "video", "title": "กราฟิกและโปสเตอร์", "description": "ผลงานออกแบบและสื่อประชาสัมพันธ์", "videoId": "9oQ9KZlzr80"},
+      {"type": "video", "title": "สื่อการเรียนรู้", "description": "สื่อดิจิทัลและนวัตกรรมการศึกษา", "videoId": "7Y8pgADACg0"},
+      {"type": "video", "title": "ภาพมุมสูงและเบื้องหลัง", "description": "บันทึกภาพมุมสูงและเบื้องหลังการผลิต", "videoId": "R2VGqe4Ylb8"}
+    ];
+
+    // ซิงก์ภาพปกการ์ดบริการกับคลิปใน portfolioItems โดยอัตโนมัติ
+    // เมื่อต้องการเปลี่ยนคลิป ให้แก้ videoId ใน portfolioItems เพียงจุดเดียว
+    document.querySelectorAll(".service-card-visual img[data-portfolio-index]").forEach(img => {
+      const item = portfolioItems[Number(img.dataset.portfolioIndex)];
+      if (item && item.type === "video" && item.videoId) {
+        img.src = `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`;
+      }
+    });
+
+    const portfolioGrid = document.getElementById("portfolioGrid");
+    const portfolioModal = document.getElementById("portfolioModal");
+    const portfolioModalMedia = document.getElementById("portfolioModalMedia");
+    const portfolioModalTitle = document.getElementById("portfolioModalTitle");
+    const portfolioModalDescription = document.getElementById("portfolioModalDescription");
+
+    portfolioItems.forEach((item, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "portfolio-card";
+      card.setAttribute("aria-label", "เปิดชม " + item.title);
+      card.innerHTML = `
+        <img src="https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg" alt="ภาพปกวิดีโอ ${item.title}" loading="lazy">
+        ${item.type === "video" ? '<span class="portfolio-play" aria-hidden="true">▶</span>' : ""}
+        <span class="portfolio-card-content">
+          <span class="portfolio-kind">${item.type === "video" ? "▶ วิดีโอ" : "▧ ภาพถ่าย / ผลงาน"}</span>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+        </span>`;
+      card.addEventListener("click", () => openPortfolioItem(index));
+      portfolioGrid.appendChild(card);
+    });
+
+    function openPortfolioItem(index) {
+      const item = portfolioItems[index];
+      portfolioModalTitle.textContent = item.title;
+      portfolioModalDescription.textContent = item.description;
+      portfolioModalMedia.replaceChildren();
+
+      if (item.type === "video") {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${item.videoId}?autoplay=1&rel=0`;
+        iframe.title = item.title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        portfolioModalMedia.appendChild(iframe);
+      } else {
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.title;
+        portfolioModalMedia.appendChild(img);
+      }
+
+      portfolioModal.classList.add("is-open");
+      portfolioModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePortfolioModal() {
+      portfolioModal.classList.remove("is-open");
+      portfolioModal.setAttribute("aria-hidden", "true");
+      portfolioModalMedia.replaceChildren(); // หยุดวิดีโอเมื่อปิดหน้าต่าง
+      document.body.style.overflow = "";
+    }
+
+    portfolioModal.querySelectorAll("[data-close-modal]").forEach(el =>
+      el.addEventListener("click", closePortfolioModal)
+    );
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && portfolioModal.classList.contains("is-open")) {
+        closePortfolioModal();
+      }
+    });
+
+        document.getElementById('year').textContent=new Date().getFullYear();
+  
+    // Service portfolio buttons open the matching item in the existing Lightbox.
+    document.querySelectorAll("[data-open-portfolio]").forEach(button => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.openPortfolio);
+        openPortfolioItem(index);
+      });
+    });
+
+    // Quotation request form: submits inquiries to the KNP LIVE Google Apps Script endpoint.
+    const quoteModal = document.getElementById("quoteModal");
+    const quoteForm = document.getElementById("quoteForm");
+    const quoteService = document.getElementById("quoteService");
+    const quoteNotice = document.getElementById("quoteNotice");
+    function openQuoteModal(serviceName = "") {
+      quoteModal.classList.add("is-open");
+      quoteModal.setAttribute("aria-hidden","false");
+      document.body.style.overflow="hidden";
+      if (serviceName) quoteService.value=serviceName;
+      setTimeout(()=>quoteService.focus(),80);
+    }
+    function closeQuoteModal() {
+      quoteModal.classList.remove("is-open");
+      quoteModal.setAttribute("aria-hidden","true");
+      document.body.style.overflow="";
+    }
+    document.querySelectorAll("[data-quote-service]").forEach(button =>
+      button.addEventListener("click",()=>openQuoteModal(button.dataset.quoteService || ""))
+    );
+    quoteModal.querySelectorAll("[data-close-quote]").forEach(el =>
+      el.addEventListener("click",closeQuoteModal)
+    );
+
+    // ===== KNP LIVE DEMO API (LOCAL SIMULATION) =====
+    // [SHOWCASE DEMO] Replaced live Google Apps Script Web App URL with local mock state to prevent hitting production endpoints.
+    const KNP_DEMO_KEY = 'spk_knp_demo_state_v1';
+    const KNP_LIVE_API_URL = 'demo://knp-live-mock';
+    function getKnpDemoState() {
+      try {
+        const raw = sessionStorage.getItem(KNP_DEMO_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {
+        stats: { totalViews: 4820, uniqueVisitors: 1290, todayViews: 64, monthViews: 842 },
+        rows: [
+          { requestId: 'KNP-6901', status: 'กำลังดำเนินงาน' },
+          { requestId: 'KNP-6902', status: 'ยืนยันงาน' },
+          { requestId: 'KNP-6903', status: 'เสนอราคาแล้ว' },
+          { requestId: 'KNP-6904', status: 'ติดต่อแล้ว' },
+          { requestId: 'KNP-6905', status: 'ส่งมอบงาน' },
+          { requestId: 'KNP-6906', status: 'คำขอใหม่' }
+        ]
+      };
+    }
+    function saveKnpDemoState(next) {
+      try { sessionStorage.setItem(KNP_DEMO_KEY, JSON.stringify(next)); } catch (_) {}
+    }
+
+    // ===== KNP LIVE VISITOR STATISTICS =====
+    // The shared count is stored in the VisitorStats sheet by the Apps Script backend.
+    const VISITOR_API_URL = KNP_LIVE_API_URL + '?action=visitorStats';
+    const visitorPanel = document.getElementById('visitorPanel');
+    const visitorToggle = document.getElementById('visitorToggle');
+    const visitorClose = document.getElementById('visitorClose');
+    const visitorRefresh = document.getElementById('visitorRefresh');
+    const visitorFmt = n => Number(n || 0).toLocaleString('th-TH');
+    function toggleVisitorPanel(force){
+      const open = typeof force === 'boolean' ? force : !visitorPanel.classList.contains('is-open');
+      visitorPanel.classList.toggle('is-open',open);
+      visitorPanel.setAttribute('aria-hidden',String(!open));
+      visitorToggle.setAttribute('aria-expanded',String(open));
+    }
+    visitorToggle.addEventListener('click',()=>toggleVisitorPanel());
+    visitorClose.addEventListener('click',()=>toggleVisitorPanel(false));
+    function loadVisitorStats(trackVisit){
+      // [SHOWCASE DEMO] Load simulated visitor statistics from local session state instead of external JSONP
+      const state = getKnpDemoState();
+      if (trackVisit) {
+        state.stats.totalViews += 1;
+        state.stats.todayViews += 1;
+        state.stats.monthViews += 1;
+        saveKnpDemoState(state);
+      }
+      const v = state.stats;
+      document.getElementById('visitorTotalMini').textContent = visitorFmt(v.totalViews) + ' ครั้ง';
+      document.getElementById('visitorAll').textContent = visitorFmt(v.totalViews);
+      document.getElementById('visitorUnique').textContent = visitorFmt(v.uniqueVisitors);
+      document.getElementById('visitorToday').textContent = visitorFmt(v.todayViews);
+      document.getElementById('visitorMonth').textContent = visitorFmt(v.monthViews);
+      document.getElementById('visitorUpdated').textContent = 'ข้อมูลสาธิต (Demo) · อัปเดต ' + new Date().toLocaleString('th-TH');
+    }
+    if(!sessionStorage.getItem('knp_live_stats_tracked')){
+      sessionStorage.setItem('knp_live_stats_tracked','1');loadVisitorStats(true);
+    }else{loadVisitorStats(false);}
+    visitorRefresh.addEventListener('click',()=>loadVisitorStats(false));
+
+
+    quoteForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!quoteForm.reportValidity()) return;
+
+      const val = id => document.getElementById(id).value.trim();
+      const payload = {
+        action: "submitInquiry",
+        service: val("quoteService"),
+        name: val("quoteName"),
+        phone: val("quotePhone"),
+        lineId: val("quoteLineId"),
+        consent: document.getElementById("quoteConsent").checked,
+        eventDate: val("quoteDate"),
+        location: val("quoteLocation"),
+        budget: val("quoteBudget"),
+        detail: val("quoteDetail"),
+        website: val("quoteWebsite") // honeypot field; must remain empty
+      };
+
+      const message = [
+        "คำขอใช้บริการ / ขอใบเสนอราคา — KNP LIVE",
+        "บริการ: " + payload.service,
+        "ชื่อผู้ติดต่อ / หน่วยงาน: " + payload.name,
+        "เบอร์โทรศัพท์: " + payload.phone,
+        "วันที่ต้องการใช้บริการ: " + (payload.eventDate || "ยังไม่ระบุ"),
+        "สถานที่จัดงาน: " + (payload.location || "ยังไม่ระบุ"),
+        "งบประมาณ: " + payload.budget,
+        "รายละเอียดงาน: " + (payload.detail || "ไม่มีรายละเอียดเพิ่มเติม")
+      ].join("\\n");
+
+      // [SHOWCASE DEMO] Append submitted inquiry to local demo queue instead of posting to live GAS
+      const submitButton = quoteForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.textContent = "กำลังบันทึก (Demo)...";
+      const state = getKnpDemoState();
+      const nextNum = 6901 + state.rows.length;
+      const newReqId = 'KNP-' + nextNum;
+      state.rows.unshift({ requestId: newReqId, status: 'คำขอใหม่' });
+      saveKnpDemoState(state);
+      loadPublicQueue();
+      quoteNotice.textContent = `บันทึกคำขอจำลองเลขที่ ${newReqId} (${payload.service}) ลงในตารางคิวรับงานด้านล่างเรียบร้อยแล้ว (Demo Mode)`;
+      quoteNotice.classList.add("success");
+      quoteForm.reset();
+      submitButton.disabled = false;
+      submitButton.textContent = "ส่งคำขอใช้บริการ";
+    });
+
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape" && quoteModal.classList.contains("is-open")) closeQuoteModal();
+    });
+
+    // ===== PUBLIC KNP LIVE JOB QUEUE + QUEUE DASHBOARD =====
+    const queueList = document.getElementById('publicQueueList');
+    const queueUpdated = document.getElementById('queueUpdated');
+    const queueRefresh = document.getElementById('queueRefresh');
+    const queueStatusFilter = document.getElementById('queueStatusFilter');
+    const queueTotal = document.getElementById('queueTotal');
+    const queueNew = document.getElementById('queueNew');
+    const queueActive = document.getElementById('queueActive');
+    const queueDone = document.getElementById('queueDone');
+    const QUEUE_API_URL = KNP_LIVE_API_URL + '?action=publicQueue';
+    let queueRows = [];
+    let queueLoading = false;
+
+    function queueStatusClass(status){
+      if(status==='ติดต่อแล้ว') return 's-contact';
+      if(status==='เสนอราคาแล้ว') return 's-quote';
+      if(status==='ยืนยันงาน') return 's-confirm';
+      if(status==='กำลังดำเนินงาน') return 's-work';
+      if(status==='ส่งมอบงาน') return 's-delivered';
+      if(status==='ปิดงาน') return 's-closed';
+      if(status==='ยกเลิก') return 's-cancel';
+      return '';
+    }
+    function queueEscape(value){
+      return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function renderQueueDashboard(){
+      const rows = [...queueRows].sort((a,b)=>String(b.requestId||'').localeCompare(String(a.requestId||'')));
+      const isNew = r => (r.status||'คำขอใหม่') === 'คำขอใหม่';
+      const isActive = r => ['ติดต่อแล้ว','เสนอราคาแล้ว','ยืนยันงาน','กำลังดำเนินงาน'].includes(r.status);
+      const isDone = r => ['ส่งมอบงาน','ปิดงาน'].includes(r.status);
+      if(queueTotal) queueTotal.textContent=rows.length;
+      if(queueNew) queueNew.textContent=rows.filter(isNew).length;
+      if(queueActive) queueActive.textContent=rows.filter(isActive).length;
+      if(queueDone) queueDone.textContent=rows.filter(isDone).length;
+
+      const selected = queueStatusFilter ? queueStatusFilter.value : '';
+      const visible = selected ? rows.filter(r=>(r.status||'คำขอใหม่')===selected) : rows;
+      if(!visible.length){
+        queueList.innerHTML='<div class="queue-state">ไม่พบคิวงานในสถานะที่เลือก</div>';
+        return;
+      }
+      queueList.innerHTML=visible.map(row=>{
+        const status=row.status||'คำขอใหม่';
+        return `<article class="queue-row"><span class="queue-id">${queueEscape(row.requestId)}</span><span class="queue-status ${queueStatusClass(status)}">${queueEscape(status)}</span></article>`;
+      }).join('');
+    }
+
+    function loadPublicQueue(){
+      if(!queueList || queueLoading) return;
+      // [SHOWCASE DEMO] Load simulated public queue rows locally
+      const state = getKnpDemoState();
+      queueRows = state.rows.slice(0, 200);
+      renderQueueDashboard();
+      queueUpdated.textContent = 'ข้อมูลจำลอง (Demo Mode) · อัปเดตล่าสุด ' + new Date().toLocaleString('th-TH');
+    }
+    if(queueRefresh) queueRefresh.addEventListener('click',loadPublicQueue);
+    if(queueStatusFilter) queueStatusFilter.addEventListener('change',renderQueueDashboard);
+    loadPublicQueue();
+    // Automatic refresh every 90 seconds; pause while the tab is hidden.
+    setInterval(()=>{if(!document.hidden) loadPublicQueue();},90000);
+
+</script>
+
+
+
+
+</body>
+</html>

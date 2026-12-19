@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<!-- [SHOWCASE DEMO] Removed <base target="_top"> and adapted as non-colliding admin-gas.html -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#0b1f3a;--blue:#0b4b78;--gold:#ffb51b;--bg:#f2f6fb;--ink:#172b45;--muted:#64748b;--line:#dbe5ef;--white:#fff;--green:#16834a;--red:#bd3030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Thai",sans-serif;color:var(--ink)}header{background:linear-gradient(110deg,var(--navy),#124c78);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header h1{font-size:21px;margin:0}header p{margin:5px 0 0;color:#cbd9e8;font-size:12px}.wrap{max-width:1440px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.who{font-size:13px;color:var(--muted)}button,select,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700}.primary{background:var(--gold);color:#172b45}.secondary{background:#e7eff8;color:#123b61}.danger{background:#fee2e2;color:#991b1b}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 16px #0b1f3a0a}.card small{color:var(--muted)}.num{font-size:27px;font-weight:800;margin-top:6px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.filters{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.filters input{flex:1;min-width:220px}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);width:100%}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:980px}th,td{text-align:left;padding:12px;border-bottom:1px solid #edf1f6;font-size:13px;vertical-align:top}th{background:#f7f9fc;color:#40536b;white-space:nowrap}tr:hover td{background:#fbfdff}.id{font-weight:700;color:#0b4b78}.pill{display:inline-block;border-radius:99px;padding:5px 9px;background:#eaf1f8;font-size:11px;white-space:nowrap}.pill.new{background:#fff2cc;color:#8a5b00}.pill.work{background:#dceeff;color:#15538a}.pill.done{background:#dcfce7;color:#166534}.pill.cancel{background:#fee2e2;color:#991b1b}.empty,.loading,.error{padding:30px;text-align:center;color:var(--muted)}.error{color:var(--red)}.modal{position:fixed;inset:0;background:#07182bd9;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.dialog h2{margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field.full{grid-column:1/-1}.field textarea{min-height:100px;resize:vertical}.detail{background:#f6f9fc;border-radius:9px;padding:12px;font-size:13px;white-space:pre-wrap;line-height:1.6}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0}@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:16px}.num{font-size:23px}}
+</style></head><body>
+<header><div><h1>▶ KNP LIVE · ADMIN DASHBOARD</h1><p>ระบบจัดการคำขอใช้บริการและติดตามงาน</p></div><button class="secondary" onclick="loadData()">↻ รีเฟรชข้อมูล</button></header>
+<div class="wrap"><div class="top"><div><strong>ภาพรวมคำขอใช้บริการ</strong><div class="who" id="who">กำลังตรวจสอบบัญชี Google…</div></div><div class="who">ข้อมูลแสดงสูงสุด 500 รายการล่าสุด · อัปเดตอัตโนมัติทุก 90 วินาที</div></div>
+<div class="cards"><div class="card"><small>คำขอทั้งหมด</small><div class="num" id="cTotal">—</div></div><div class="card"><small>คำขอใหม่</small><div class="num" id="cNew">—</div></div><div class="card"><small>กำลังดำเนินการ</small><div class="num" id="cActive">—</div></div><div class="card"><small>เสนอราคาแล้ว</small><div class="num" id="cQuoted">—</div></div><div class="card"><small>ปิดงานแล้ว</small><div class="num" id="cClosed">—</div></div></div>
+<div class="panel"><div class="filters"><input id="q" placeholder="ค้นหาเลขที่คำขอ ชื่อลูกค้า เบอร์โทร หรือสถานที่…" oninput="renderRows()"><select id="status" onchange="renderRows()"><option>ทั้งหมด</option></select><select id="service" onchange="renderRows()"><option>ทั้งหมด</option></select><button class="secondary" onclick="clearFilters()">ล้างตัวกรอง</button></div><div id="tableState" class="loading">กำลังโหลดข้อมูล…</div><div class="table-wrap"><table id="requestsTable" hidden><thead><tr><th>เลขที่คำขอ</th><th>วันที่รับ</th><th>บริการ</th><th>ผู้ติดต่อ</th><th>โทรศัพท์</th><th>วันจัดงาน</th><th>สถานะ</th><th>รายละเอียด</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+<p class="hint">การเข้าถึงหน้านี้จำกัดด้วยบัญชี Google ที่ระบุไว้ใน Script Properties: ADMIN_EMAILS และตรวจสอบสิทธิ์ซ้ำทุกครั้งที่อ่านหรือแก้ไขข้อมูล</p></div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h2>รายละเอียดคำขอ</h2><button class="secondary" onclick="closeModal()">ปิด</button></div><p class="who" id="modalId"></p><div id="customerDetails" class="detail"></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="grid"><div class="field"><label>สถานะงาน</label><select id="editStatus"></select></div><div class="field"><label>ผู้รับผิดชอบ</label><input id="editAssigned" placeholder="ชื่อผู้รับผิดชอบ"></div><div class="field"><label>กำหนดส่งงาน</label><input id="editDue" type="date"></div><div class="field full"><label>บันทึกสำหรับผู้ดูแล</label><textarea id="editNote" placeholder="บันทึกการติดต่อลูกค้า ขอบเขตงาน หรือหมายเหตุ"></textarea></div></div><div class="actions"><button class="secondary" onclick="closeModal()">ยกเลิก</button><button class="primary" id="saveBtn" onclick="saveUpdate()">บันทึกการเปลี่ยนแปลง</button></div></div></div>
+<script>
+// [SHOWCASE DEMO] Mock google.script.run backend for KNP GAS Admin Dashboard
+(function initMockKnpGasAdmin() {
+  const statuses = ['คำขอใหม่', 'ติดต่อแล้ว', 'เสนอราคาแล้ว', 'ยืนยันงาน', 'กำลังดำเนินงาน', 'ส่งมอบงาน', 'ปิดงาน', 'ยกเลิก'];
+  const services = ['ถ่ายทอดสด Multi-Camera', 'ผลิตวิดีโอประชาสัมพันธ์', 'ออกแบบกราฟิก / ป้ายงาน', 'บันทึกภาพกิจกรรม'];
+  let rows = [
+    { RequestID: 'KNP-6901', CreatedAt: '2026-12-10', Service: services[0], CustomerName: 'โรงเรียนส้มป่อยพิทยาคม', Phone: '089-111-2233', LineID: 'spk_official', EventDate: '2026-12-30', Location: 'หอประชุมส้มป่อยศรีนุสรณ์', Budget: '12,000 บาท', Detail: 'ถ่ายทอดสดงานครบรอบ 50 ปี', Status: 'กำลังดำเนินงาน', AssignedTo: 'ครูณัฐพล', DueDate: '2026-12-29', AdminNote: 'เตรียมกล้อง 3 ตัว + OBS' },
+    { RequestID: 'KNP-6902', CreatedAt: '2026-12-12', Service: services[1], CustomerName: 'อบต.ส้มป่อย', Phone: '081-445-6677', LineID: 'obt_sompoy', EventDate: '2027-01-10', Location: 'ต.ส้มป่อย อ.ราษีไศล', Budget: '8,500 บาท', Detail: 'สกู๊ปแนะนำชุมชน 5 นาที', Status: 'เสนอราคาแล้ว', AssignedTo: 'ทีม KNP', DueDate: '2027-01-08', AdminNote: 'ส่งใบเสนอราคาแล้ว' },
+    { RequestID: 'KNP-6903', CreatedAt: '2026-12-14', Service: services[2], CustomerName: 'ชมรมศิษย์เก่า SPK', Phone: '086-778-9900', LineID: '-', EventDate: '2026-12-28', Location: 'โรงเรียนส้มป่อยพิทยาคม', Budget: '3,000 บาท', Detail: 'แบนเนอร์และสูจิบัตรงานผ้าป่า', Status: 'ปิดงาน', AssignedTo: 'ครูณัฐพล', DueDate: '2026-12-20', AdminNote: 'ส่งมอบครบถ้วน' },
+    { RequestID: 'KNP-6904', CreatedAt: '2026-12-16', Service: services[3], CustomerName: 'สภานักเรียน SPK', Phone: '092-334-5566', LineID: 'spk_council', EventDate: '2027-01-15', Location: 'สนามกีฬาโรงเรียน', Budget: 'ตามตกลง', Detail: 'ภาพนิ่งและคลิปไฮไลท์กีฬาสี', Status: 'คำขอใหม่', AssignedTo: '', DueDate: '', AdminNote: '' }
+  ];
+
+  const api = {
+    getAdminDashboardData() {
+      const counts = {
+        total: rows.length,
+        new: rows.filter(r => r.Status === 'คำขอใหม่').length,
+        active: rows.filter(r => ['ติดต่อแล้ว', 'ยืนยันงาน', 'กำลังดำเนินงาน'].includes(r.Status)).length,
+        quoted: rows.filter(r => r.Status === 'เสนอราคาแล้ว').length,
+        closed: rows.filter(r => ['ส่งมอบงาน', 'ปิดงาน'].includes(r.Status)).length
+      };
+      return { email: 'nattaphol.demo@sompoy.ac.th (Demo)', counts, statuses, services, rows };
+    },
+    updateAdminRequest(p) {
+      const target = rows.find(r => r.RequestID === p.requestId);
+      if (target) {
+        target.Status = p.status;
+        target.AssignedTo = p.assignedTo;
+        target.DueDate = p.dueDate;
+        target.AdminNote = p.adminNote;
+      }
+      return { ok: true, statusNotification: 'demo' };
+    }
+  };
+
+  function makeRunner(ok, fail) {
+    return new Proxy({}, {
+      get(_, prop) {
+        if (prop === 'withSuccessHandler') return (fn) => makeRunner(fn, fail);
+        if (prop === 'withFailureHandler') return (fn) => makeRunner(ok, fn);
+        return (...args) => setTimeout(() => {
+          try { if (ok) ok(api[prop](...args)); } catch (e) { if (fail) fail(e); }
+        }, 80);
+      }
+    });
+  }
+  window.google = { script: { run: makeRunner(null, null) } };
+})();
+
+let allRows=[], statuses=[], current=null;
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fail(err){const m=err&&err.message?err.message:String(err||'เกิดข้อผิดพลาด');document.getElementById('tableState').className='error';document.getElementById('tableState').textContent=m;document.getElementById('who').textContent='ไม่สามารถยืนยันสิทธิ์ได้';}
+function loadData(){document.getElementById('tableState').className='loading';document.getElementById('tableState').textContent='กำลังโหลดข้อมูล…';google.script.run.withSuccessHandler(data=>{allRows=data.rows||[];statuses=data.statuses||[];document.getElementById('who').textContent='ลงชื่อเข้าใช้: '+data.email;document.getElementById('cTotal').textContent=data.counts.total;document.getElementById('cNew').textContent=data.counts.new;document.getElementById('cActive').textContent=data.counts.active;document.getElementById('cQuoted').textContent=data.counts.quoted;document.getElementById('cClosed').textContent=data.counts.closed;fillSelect('status',statuses);fillSelect('service',data.services||[]);document.getElementById('editStatus').innerHTML=statuses.map(s=>`<option>${esc(s)}</option>`).join('');renderRows();}).withFailureHandler(fail).getAdminDashboardData({});}
+function fillSelect(id,items){const el=document.getElementById(id);const first='<option>ทั้งหมด</option>';el.innerHTML=first+items.map(s=>`<option>${esc(s)}</option>`).join('');}
+function renderRows(){const q=document.getElementById('q').value.toLowerCase().trim(),st=document.getElementById('status').value,sv=document.getElementById('service').value;const rows=allRows.filter(r=>[r.RequestID,r.CustomerName,r.Phone,r.Service,r.Location].join(' ').toLowerCase().includes(q)&&(st==='ทั้งหมด'||r.Status===st)&&(sv==='ทั้งหมด'||r.Service===sv));const state=document.getElementById('tableState'),table=document.getElementById('requestsTable');if(!rows.length){state.hidden=false;state.className='empty';state.textContent='ไม่พบรายการคำขอ';table.hidden=true;return;}state.hidden=true;table.hidden=false;document.getElementById('tbody').innerHTML=rows.map((r,i)=>{const cls=r.Status==='คำขอใหม่'?'new':r.Status==='ปิดงาน'?'done':r.Status==='ยกเลิก'?'cancel':'work';return `<tr><td class="id">${esc(r.RequestID)}</td><td>${esc(r.CreatedAt)}</td><td>${esc(r.Service)}</td><td>${esc(r.CustomerName)}</td><td>${esc(r.Phone)}</td><td>${esc(r.EventDate)}</td><td><span class="pill ${cls}">${esc(r.Status)}</span></td><td><button class="secondary" onclick="openRequest('${encodeURIComponent(r.RequestID)}')">เปิด / จัดการ</button></td></tr>`}).join('');}
+function clearFilters(){document.getElementById('q').value='';document.getElementById('status').value='ทั้งหมด';document.getElementById('service').value='ทั้งหมด';renderRows();}
+function openRequest(encoded){const id=decodeURIComponent(encoded);current=allRows.find(r=>r.RequestID===id);if(!current)return;document.getElementById('modalId').textContent=current.RequestID;document.getElementById('customerDetails').textContent=['ผู้ติดต่อ: '+current.CustomerName,'เบอร์โทร: '+current.Phone,'LINE ID: '+(current.LineID||'-'),'บริการ: '+current.Service,'วันที่จัดงาน: '+(current.EventDate||'-'),'สถานที่: '+(current.Location||'-'),'งบประมาณ: '+(current.Budget||'-'),'รายละเอียด: '+(current.Detail||'-'),'วันที่รับคำขอ: '+(current.CreatedAt||'-')].join('\n');document.getElementById('editStatus').value=current.Status||'คำขอใหม่';document.getElementById('editAssigned').value=current.AssignedTo||'';document.getElementById('editDue').value=current.DueDate||'';document.getElementById('editNote').value=current.AdminNote||'';document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');current=null;}
+function saveUpdate(){if(!current)return;const b=document.getElementById('saveBtn');b.disabled=true;b.textContent='กำลังบันทึก…';const p={requestId:current.RequestID,status:document.getElementById('editStatus').value,assignedTo:document.getElementById('editAssigned').value,dueDate:document.getElementById('editDue').value,adminNote:document.getElementById('editNote').value};google.script.run.withSuccessHandler(result=>{b.disabled=false;b.textContent='บันทึกการเปลี่ยนแปลง';const notice=result&&result.statusNotification==='email_not_configured'?'\\n(ยังไม่ได้ตั้งค่าอีเมลแจ้งเตือนผู้ดูแล)':result&&result.statusNotification==='failed'?'\\n(บันทึกแล้ว แต่ส่งอีเมลแจ้งเตือนไม่สำเร็จ)':'';closeModal();loadData();if(notice)alert('บันทึกสถานะแล้ว'+notice);}).withFailureHandler(e=>{b.disabled=false;b.textContent='บันทึกการเปลี่ยนแปลง';alert(e&&e.message?e.message:String(e));}).updateAdminRequest(p);}
+loadData();
+setInterval(()=>{if(!document.hidden&&!document.getElementById('modal').classList.contains('show'))loadData();},90000);
+</script></body></html>
