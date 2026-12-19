@@ -1,0 +1,29 @@
+import { NavLink } from 'react-router-dom';
+import type { RepoCatalogItem } from '@/catalog/types';
+import { cn } from '@/lib/cn';
+import { buildRepoRoute } from '@/lib/urls';
+
+type SidebarItemProps = {
+  repo: RepoCatalogItem;
+  onSelect?: () => void;
+};
+
+export function SidebarItem({ repo, onSelect }: SidebarItemProps) {
+  return (
+    <NavLink
+      to={buildRepoRoute(repo.id)}
+      onClick={onSelect}
+      className={({ isActive }) =>
+        cn(
+          'relative flex items-center justify-between gap-2 rounded-[8px] px-3 py-1.5 text-[13px] transition-colors no-underline',
+          isActive
+            ? 'bg-surface-strong text-ink font-medium before:content-[""] before:absolute before:left-1 before:top-1.5 before:bottom-1.5 before:w-[2px] before:rounded-full before:bg-ink'
+            : 'text-ink-muted hover:text-ink hover:bg-surface-strong/50',
+        )
+      }
+    >
+      <span className="font-mono truncate">{repo.id}</span>
+      {repo.isEmpty && <span className="mono-xs text-ink-subtle shrink-0">EMPTY</span>}
+    </NavLink>
+  );
+}
